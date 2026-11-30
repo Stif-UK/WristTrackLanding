@@ -11,53 +11,53 @@ Got some suggestions for features, bug fixes or improvements you’d like to see
 <br>
 
 ### `Latest`
-# **Version 2.0.0**
-Over four years on from WristTrack v1.0 I'm releasing an update so big that it feels like it justifies a _major_ version bump, taking us up to **WristTrack 2.0**
+# **Version 2.1.0**
+Hot on the heels of the v2.0 update comes v2.1, which this time _is more evolution than revolution!_
 
-WristTrack has always been built around a _fast_, _local_ database - it works offline because it doesn't need an internet connection to find your watches, and you can filter your charts and data quickly because the core data lives in memory as you use the app... but this causes some challenges, as up until now moving to a new device has meant extracting the database and then restoring it elsewhere. It has also meant that officially supporting tablets and iPads hasn't been a priority, as using the app across two (or more) devices wasn't easy.
+The sync in v2.0 works well (better than I had hoped!), but I identified some efficiencies to make it faster (and we all like speed, right!) as well as more fault tolerant.
 
-**WristTrack 2.0 changes that...**
+I also spent a bit more time working on WristTrack's large screen support - being able to run it on a tablet is great,but my initial build pretty much just scaled things to the bigger screens and added more columns in the watch grids... I felt I could make better use of the extra space available, so I've made a series of improvements:
+ * Pages showing multiple charts (e.g Collections Stats and Wrist Recap) now switch to a column layout on a larger screen, showing charts side by side.
+ * For Pro users, the Time Setting page shows the Moon phase and GMT systems side by side if space allows (and as an added little bonus, on a bigger screen there's a realistic Earth image above the GMT section, to mirror the realistic moon of the moon phase section!)
+ * Navigation bars are shorter and move to the side, rather than being stretched across the whole screen (the behaviour and side can also be adjusted in Settings > App Preferences if you prefer a left, right or centered option)
+ * The iPhone Duo, when closed, has a _kinda weird_ screen shape, so to maximise usability when closed the navigation bar shifts vertically to the wide 'notification' column on the right, instead of sitting at the bottom of the screen.
 
-**First,** there is now a **new login option** - you can create an account and have _WristTrack_ back your data up to the cloud. Now I fully appreciate that not everyone wants to trust me (or anyone else) with the details of their watch collection, so logging in remains completely optional - you can keep the data on-device only by simply doing nothing... but if you do want to backup to the cloud, the option is now there.
-The app database remains _local first_ (i.e. your phone is the source of truth and _continues to work offline_), it simply pushes any changes made locally to the cloud, which then notifies any other devices to update in near real-time. _(A small word of warning, this does mean that if using multiple devices the cloud database takes a 'newest update wins' approach - so proceed with caution if using multiple devices at the same time!)_
+ The combination of these changes hopefully makes the big-screen experience even better (I've loved using the app on my MacBook Pro, running the iPad version available via the Mac App Store!)
 
-**Second,** now that WristTrack is easy to use across multiple devices, it felt only right to **add _official_ support to include tablets (including iPads) and the new kid on the block the iPhone Duo** (the app should already have worked ok on Android devices, but Apple needed a little more work - although across the board it should now make better use of space where available!)
+ Of course I didn't stop there though...
 
-...and despite those two changes being _pretty huge_, I've included a bunch of other _big_ updates in this release!
+ Charts in Collection view and Wrist Recap that are based on partial data (e.g. Watch Category, where not all watches have the info populated) now let you know this and give you a shortcut to the data completeness view.
 
-**Biometric app lock:** I hadn't considered this before, but I was asked about the possibility of allowing users to lock the app behind a fingerprint or Face ID barrier. I thought this was an interesting problem to solve, and fully understand why many users might want to secure the data they store about their watches, so now (if your device supports it) you can toggle on a biometric lock that will prompt every time you open the app - find it in Privacy Settings.
+ I've added a sync status page in the sidebar > app data, that lets you see the current sync status with more detail than the small on-screen icon (as well as providing a legend of all available statuses).
 
-**GMT Function:** In version 1.19 I added the ability to save an offset to then show a second time based on this - this was useful to some, but really wasn't a fully realised feature in hindsight. I had some great feedback and suggestions though so I have replaced this with an improved version.
-Now you can save multiple timezones and see the time in each, either by searching for ISO standard locations (e.g. London, New York etc) or by saving your own offset. Either way you can title the record whatever you like (note, the GMT option remains a WristTrack Pro feature)
+ I also built a fully functioning data import functionality (I actually started this _months ago_ and then shelved it as felt a bit stuck and needed to get a patch out...) - this feature is long overdue, and allows you to input data from a spreadsheet or from another app easily - I even pre-generated an AI prompt that you can copy and paste along with your spreadsheet to help get it into a format that WristTrack can ingest!
 
-**Moonphase calculator:** In the last release I added more information to the Moonphase calculator (another Pro feature). In the last release I added the ability to see the upcoming dates of the next four moon quarter, in this release I add the _number of days since the last new moon_.
-The moon phase values in **WristTrack** are calculated using the synodic month (29.5 days) rather than the sidereal month (27.3 days) which many other moon phase systems use - this matters to us watch nerds as watch movements utilise the synodic month in their mechanisms (usually the mechanisms are set to rotate over 59 days - 2 x 29.5). Thus the calculation in WristTrack is aligned specifically to give you the best value to set your moonphase watch with! 
-
-
-
+ There are a few other bug fixes and improvements, but that feels like _the big stuff_ this time.
+ As always I hope you're enjoying the app, feel free to drop me a message or mail if you have any thoughts or suggestions you'd like to share!
 
 
 #### What's New
- - Accounts & Cloud Sync - login to WristTrack to backup your data to the cloud and have it automatically synchronise to any device you use
- - Improved device support, including both iPad and iPhone Duo support
- - Optional biometric app lock - keep your watch data private by enabling face or fingerprint authentication
+ - Faster, more robust synchronise
+ - Improved screen layouts on tablets & foldables
+ - New chart types available for all Charts
+ - Charts based on partial data (e.g. fields not fully populated in the collection) now highlight This
+ - Data import via CSV added
 
 
 #### Improvements
- - Image gallery view now shows all saved images, not only the primary image for each watch
- - 'Luxury' added to categories
- - Turkish Lira added to currencies
- - Subtle animation added to the watchbox view (can be toggled off in settings)
- - Charts in Wrist Recap can now be manually expanded to increase their size by 50%
- - [Pro] Moonphase calculator now shows days since last new moons
- - [Pro] GMT system overhauled - now you can search and save multiple locations and time offsets
+ - Watchbox header now hides on scroll, giving more screen space for your Collection
+ - [Pro] GMT records can be re-ordered
+ - Sync status page added, showing all possible status icons
 
 #### Bug fixes
- - Colour charts now resize gracefully based on the number of data points
+ - Colour charts now resize gracefully based on the number of data points _(I know I said this was in v2.0, but looks like I missed the commit!)_
+ - Back gesture navigation works again on the Watch page when on iOS
+ - Fixed an issue that prevented dates and watches being selected on the Calendar view
 
 
 ### `Previous versions`
 
+ - [v2.0](#version-200)
  - [v1.20.0](#version-1200)
  - [v1.19.7](#version-1197)
  - [v1.19.5](#version-1195)
@@ -84,6 +84,52 @@ The moon phase values in **WristTrack** are calculated using the synodic month (
  - [v1.0](#version-10)
 
  <br>
+
+ # **Version 2.0.0**
+ Over four years on from WristTrack v1.0 I'm releasing an update so big that it feels like it justifies a _major_ version bump, taking us up to **WristTrack 2.0**
+
+ WristTrack has always been built around a _fast_, _local_ database - it works offline because it doesn't need an internet connection to find your watches, and you can filter your charts and data quickly because the core data lives in memory as you use the app... but this causes some challenges, as up until now moving to a new device has meant extracting the database and then restoring it elsewhere. It has also meant that officially supporting tablets and iPads hasn't been a priority, as using the app across two (or more) devices wasn't easy.
+
+ **WristTrack 2.0 changes that...**
+
+ **First,** there is now a **new login option** - you can create an account and have _WristTrack_ back your data up to the cloud. Now I fully appreciate that not everyone wants to trust me (or anyone else) with the details of their watch collection, so logging in remains completely optional - you can keep the data on-device only by simply doing nothing... but if you do want to backup to the cloud, the option is now there.
+ The app database remains _local first_ (i.e. your phone is the source of truth and _continues to work offline_), it simply pushes any changes made locally to the cloud, which then notifies any other devices to update in near real-time. _(A small word of warning, this does mean that if using multiple devices the cloud database takes a 'newest update wins' approach - so proceed with caution if using multiple devices at the same time!)_
+
+ **Second,** now that WristTrack is easy to use across multiple devices, it felt only right to **add _official_ support to include tablets (including iPads) and the new kid on the block the iPhone Duo** (the app should already have worked ok on Android devices, but Apple needed a little more work - although across the board it should now make better use of space where available!)
+
+ ...and despite those two changes being _pretty huge_, I've included a bunch of other _big_ updates in this release!
+
+ **Biometric app lock:** I hadn't considered this before, but I was asked about the possibility of allowing users to lock the app behind a fingerprint or Face ID barrier. I thought this was an interesting problem to solve, and fully understand why many users might want to secure the data they store about their watches, so now (if your device supports it) you can toggle on a biometric lock that will prompt every time you open the app - find it in Privacy Settings.
+
+ **GMT Function:** In version 1.19 I added the ability to save an offset to then show a second time based on this - this was useful to some, but really wasn't a fully realised feature in hindsight. I had some great feedback and suggestions though so I have replaced this with an improved version.
+ Now you can save multiple timezones and see the time in each, either by searching for ISO standard locations (e.g. London, New York etc) or by saving your own offset. Either way you can title the record whatever you like (note, the GMT option remains a WristTrack Pro feature)
+
+ **Moonphase calculator:** In the last release I added more information to the Moonphase calculator (another Pro feature). In the last release I added the ability to see the upcoming dates of the next four moon quarter, in this release I add the _number of days since the last new moon_.
+ The moon phase values in **WristTrack** are calculated using the synodic month (29.5 days) rather than the sidereal month (27.3 days) which many other moon phase systems use - this matters to us watch nerds as watch movements utilise the synodic month in their mechanisms (usually the mechanisms are set to rotate over 59 days - 2 x 29.5). Thus the calculation in WristTrack is aligned specifically to give you the best value to set your moonphase watch with!
+
+
+
+
+
+ #### What's New
+  - Accounts & Cloud Sync - login to WristTrack to backup your data to the cloud and have it automatically synchronise to any device you use
+  - Improved device support, including both iPad and iPhone Duo support
+  - Optional biometric app lock - keep your watch data private by enabling face or fingerprint authentication
+
+
+ #### Improvements
+  - Image gallery view now shows all saved images, not only the primary image for each watch
+  - 'Luxury' added to categories
+  - Turkish Lira added to currencies
+  - Subtle animation added to the watchbox view (can be toggled off in settings)
+  - Charts in Wrist Recap can now be manually expanded to increase their size by 50%
+  - [Pro] Moonphase calculator now shows days since last new moons
+  - [Pro] GMT system overhauled - now you can search and save multiple locations and time offsets
+
+ #### Bug fixes
+  - Colour charts now resize gracefully based on the number of data points
+
+<br>
 
 # **Version 1.20.0**
 The jump to v1.20 acts as a stepping stone to the next phase of WristTrack development (if you're reading this, we're probably getting quite close to launch, as I forgot to post this when v1.20 actually landed!).
