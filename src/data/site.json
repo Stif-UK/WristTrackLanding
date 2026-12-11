@@ -10,6 +10,18 @@
   "instagramUrl": "https://www.instagram.com/wristtrack.app/",
   "email": "feedback@wristtrack.app",
   "supportEmail": "support@wristtrack.app",
+  "announcement": {
+    "enabled": true,
+    "badge": "2026 Recap",
+    "text": "2026 in Review: The path to WristTrack 2.0 & What's Next →",
+    "href": "/2026-in-review"
+    },
+  "heroBadge": {
+    "enabled": true,
+    "badge": "New",
+    "text": "WristTrack 2.1 is live - improved large screen support & More →",
+    "href": "/changelog"
+},
   "features": [
     {
       "title": "Manage Your Watch Collection",
