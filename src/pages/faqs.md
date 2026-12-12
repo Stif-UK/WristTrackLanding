@@ -133,3 +133,61 @@ The way WristTrack uses data is laid out in the apps [privacy policy](/privacypo
 As mentioned above, **WristTrack does not sell user data**.
 
 Data can be used in aggregate to generate community level insights (no personal data is used for this, and no private fields such as watch notes are ever aggregated) - for example, data pulled into an anonymised analytics table can allow WristTrack to calculate the most worn brands across the community in a particular month or the total wears tracked over a year - fun insights!
+
+## AI Features ("Wrist Reason") & Wrist Recap
+
+### What is Wrist Reason?
+**Wrist Reason** is WristTrack’s optional suite of AI-powered features, built to save time when logging watches and surface deeper insights from your wear history:
+* **Wrist Reason Search:** Identify a watch using a photo, brand/model, or reference number and automatically pre-fill its specifications when adding a new watch.
+* **Wrist Reason Insights:** Generate a personalised monthly or annual AI summary of your Wrist Recap -  highlighting your standout pieces, wear streaks, neglected watches (*Unworn Spotlight*), and a tailored *Rotation Tip*.
+
+
+---
+
+### Why do you let me add extra text details when doing an image search?
+WristTrack isn't the first app to integrate AI for watch image search, but all the ones I've tried have had the same problem - image-only search just isn't accurate enough for watches, where specs can vary between models that look nearly identical (for example, many brands offer multiple case sizes or movements of the exact same design).
+
+Letting you add a quick text hint doesn't increase costs, yet it can massively improve accuracy - meaning less frustration and less manual editing afterwards (though please always double-check the output details before saving!).
+
+---
+
+### Do I have to use AI features? Can I turn them off?
+Not at all, I fully appreciate that not everyone wants to make use of AI, or have it shoved down their throat! - every AI feature in WristTrack is completely optional. If you prefer a purely traditional watch tracker, go to **App Preferences → AI features** where you can switch off **Wrist Reason Search** and **Wrist Reason Insights** individually. Disabling both removes all AI prompts and hides the AI Credit Wallet across the app.
+
+---
+
+### Why does WristTrack use AI Credits, and how do they work?
+Every AI lookup or recap summary calls an external AI model, which carries an ongoing server cost per request. AI Credits are the fairest way to cover those costs without putting core WristTrack features behind a paywall:
+* **Free users** can earn and bank AI credits whenever they like by watching short rewarded ads, up to the wallet cap shown in the app.
+* **WristTrack Pro** supporters help cover ongoing AI and server costs and receive unlimited access to AI features with no ads (subject to reasonable daily fair-use limits).
+* **Cross-device wallet:** If you sign in to a WristTrack account, your AI credit balance is linked to your account and follows you across devices.
+By providing a credit wallet,  you aren't forced to watch an ad every time you want to utilise the AI features - you can watch some ads at your convenience and bank credits so that they're ready when you need them, hopefully making them less painful (I'd love to not have to use the rewarded ads, but to me it's the lesser of two evils vs gating the AI features to WristTrack Pro supporters only, which doesn't feel fair).
+
+---
+
+### What data is sent to AI, and is my collection kept private?
+WristTrack’s AI features are powered by the **Google Gemini API** (paid tier, under which Google states prompts and outputs are not used to train Google’s models) and only ever transmit data when you actively trigger a request:
+* **Wrist Reason Search** sends only the search text you enter and/or the single watch photo you choose to attach. Attached photos are processed in memory for identification and are not stored on our servers.
+* **Wrist Reason Insights** sends only aggregated wear statistics for the selected period (such as wear counts, brands, models, streaks, and rotation trends). **We never send purchase prices, resale values, serial numbers, watch photos, or personal notes.**
+
+Always review AI-prefilled watch details before saving, as AI models can occasionally make mistakes on obscure references or vintage pieces.
+
+---
+
+### Can I share a Wrist Recap card without using AI?
+Yes! You can generate and share a **Wrist Recap Card** (in Portrait 4:5 or Story 9:16 format) at any time—even if you haven’t generated an AI summary or have AI features disabled. Stats-only cards display your key wear metrics and top rotation breakdown, and you can customise them with dark/light styling or your own cropped wrist-shot photo as the background.
+
+---
+
+### Why is my AI Recap locked or unavailable for a period?
+To make sure your summary is meaningful, **Wrist Reason Insights** requires:
+* An internet connection;
+* A minimum number of logged wears during that month or year (the progress teaser in Wrist Recap shows how many more wears are needed); and
+* For ongoing periods, the recap unlocks once the period reaches its unlock date.
+
+If you log new wears after generating a summary, WristTrack will let you know your data has changed and give you the option to refresh it (subject to brief cooldown and per-period refresh limits).
+
+---
+
+### Why are AI features unavailable in my region?
+Due to local regulatory requirements and third-party AI provider availability restrictions, **Wrist Reason** features are not available in certain countries and territories. All other WristTrack features—including collection tracking, wear logs, accuracy measurements, cloud sync, and stats-only Wrist Recap share cards—continue to work as normal everywhere.
