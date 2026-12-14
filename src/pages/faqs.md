@@ -5,6 +5,39 @@ title: FAQs
 
 # Frequently Asked Questions
 
+## Contents
+
+### General
+* [What is WristTrack?](#what-is-wristtrack)
+* [Tracking watches](#tracking-watches)
+* [Time Settings](#time-settings)
+* [Accuracy Setting](#accuracy-setting)
+* [How many watches can I track? Are there limits to the analytics data I can see?](#how-many-watches-can-i-track-are-there-limits-to-the-analytics-data-i-can-see)
+* [How is WristTrack funded? Will you sell my data?](#how-is-wristtrack-funded-will-you-sell-my-data)
+* [What does WristTrack do with my data](#what-does-wristtrack-do-with-my-data)
+* [Why does WristTrack show ads](#why-does-wristtrack-show-ads)
+* [What are the benefits of WristTrack Pro?](#what-are-the-benefits-of-wristtrack-pro)
+* [What does WristTrack Pro cost?](#what-does-wristtrack-pro-cost)
+* [Is WristTrack "vibe coded"?](#is-wristtrack-vibe-coded)
+* [Why does data take a few moments to sync between my devices?](#why-does-data-take-a-few-moments-to-sync-between-my-devices)
+
+### [AI Features ("Wrist Reason") & Wrist Recap](#ai-features-wrist-reason--wrist-recap)
+* [What is Wrist Reason?](#what-is-wrist-reason)
+* [Why do you let me add extra text details when doing an image search?](#why-do-you-let-me-add-extra-text-details-when-doing-an-image-search)
+* [Do I have to use AI features? Can I turn them off?](#do-i-have-to-use-ai-features-can-i-turn-them-off)
+* [Why does WristTrack use AI Credits, and how do they work?](#why-does-wristtrack-use-ai-credits-and-how-do-they-work)
+* [What data is sent to AI, and is my collection kept private?](#what-data-is-sent-to-ai-and-is-my-collection-kept-private)
+* [Can I share a Wrist Recap card without using AI?](#can-i-share-a-wrist-recap-card-without-using-ai)
+* [Why is my AI Recap locked or unavailable for a period?](#why-is-my-ai-recap-locked-or-unavailable-for-a-period)
+* [Why are AI features unavailable in my region?](#why-are-ai-features-unavailable-in-my-region)
+* [What is Wrist Reason Insults, and can I turn it off?](#what-is-wrist-reason-insults-and-can-i-turn-it-off)
+* [Why isn't the "Allow swearing in Insults" option available for me?](#why-isnt-the-allow-swearing-in-insults-option-available-for-me)
+* [What is Bring Your Own Key (BYOK) Beta?](#what-is-bring-your-own-key-byok-beta)
+* [Is my API key safe, and does BYOK cost money?](#is-my-api-key-safe-and-does-byok-cost-money)
+* [Do AI recaps generated with my own key sync across devices?](#do-ai-recaps-generated-with-my-own-key-sync-across-devices)
+
+---
+
 ### What is WristTrack?
 
 WristTrack is a dedicated watch collection log, daily wear tracker, and accuracy monitor built specifically for watch enthusiasts by a fellow collector. It replaces messy spreadsheets and generic note-taking apps with a clean, purpose-built companion to catalogue your timepieces, analyse your wrist-time habits, and keep tabs on how your movements are performing.
