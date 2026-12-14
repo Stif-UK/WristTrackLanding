@@ -191,3 +191,38 @@ If you log new wears after generating a summary, WristTrack will let you know yo
 
 ### Why are AI features unavailable in my region?
 Due to local regulatory requirements and third-party AI provider availability restrictions, **Wrist Reason** features are not available in certain countries and territories. All other WristTrack features—including collection tracking, wear logs, accuracy measurements, cloud sync, and stats-only Wrist Recap share cards—continue to work as normal everywhere.
+
+---
+
+### What is Wrist Reason Insults, and can I turn it off?
+**Wrist Reason Insults** is an optional roast mode inside **Wrist Recap** that generates light-hearted, sarcastic AI commentary about your watch-wearing habits - such as favouring one watch while the rest of your box gathers dust.
+
+* **Separate from standard Insights:** You can switch freely between **Insights** and **Insults** for any eligible month or year, and both are cached separately.
+* **Strong language is opt-in:** By default, roasts keep things playful and clean. Where available in your region, you can explicitly opt in to **Allow swearing in Insults** during first-time setup or in **App Preferences → AI features**.
+* **Full control:** You can disable **Wrist Reason Insults** completely (or turn off strong language) at any time in **App Preferences → AI features**, and choose whether to include or hide AI roasts when exporting **Wrist Recap Share Cards**.
+
+---
+
+### Why isn't the "Allow swearing in Insults" option available for me?
+To respect local cultural norms, regulatory requirements, and app store content guidelines, the optional strong-language toggle for **Wrist Reason Insults** is not available in all countries and territories. Clean roast mode (and all other **Wrist Reason** features, where supported) still works as normal.
+
+---
+
+### What is Bring Your Own Key (BYOK) Beta?
+If you'd prefer to use **Wrist Reason** (Search, Insights, and Insults) without watching rewarded ads for AI credits - or want to choose a different AI provider or model - you can connect your own API key in **Settings → App Preferences → AI features → Bring Your Own Key**.
+
+* **Open to everyone:** Available to both free and Pro users.
+* **Multiple providers supported:** Works with **Google Gemini**, **OpenAI** (including custom OpenAI-compatible endpoints such as OpenRouter), and **Anthropic Claude**, with preset models or a custom model ID.
+* **Beta status:** BYOK is an experimental, in-development feature. Because external AI providers frequently update their APIs and models, you may occasionally encounter quirks—if you hit an issue, tap **Report an AI issue** at the top of the BYOK screen to email me directly.
+
+---
+
+### Is my API key safe, and does BYOK cost money?
+* **Stored strictly on your device:** Your API key is saved only in your device's encrypted key storage (iOS Keychain / Android encrypted storage). It is **never** sent to, logged by, or synced with WristTrack's servers, and you can remove it at any time.
+* **Direct to your provider:** When BYOK is active, requests go straight from your device to your chosen AI provider (bypassing WristTrack's AI credits and ads). Only the same minimal search details/photo or aggregated wear stats are sent - never purchase prices, serial numbers, or personal notes.
+* **Provider pricing & terms:** Any usage limits, free tiers (for example, Google AI Studio offers a free tier on selected Gemini models), billing, and data-handling rules are governed directly by your account with your chosen provider.
+
+---
+
+### Do AI recaps generated with my own key sync across devices?
+By default, **no**—BYOK recaps are stored locally on your device only, even if you are signed in to Cloud Sync. If you'd like your BYOK summaries backed up and synchronised across your signed-in devices, you can opt in by enabling **Sync BYOK recaps to cloud** in **Bring Your Own Key** settings. Your API key itself is never synced.
