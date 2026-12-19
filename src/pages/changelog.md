@@ -11,52 +11,63 @@ Got some suggestions for features, bug fixes or improvements you’d like to see
 <br>
 
 ### `Latest`
-# **Version 2.1.0**
-Hot on the heels of the v2.0 update comes v2.1, which this time _is more evolution than revolution!_
+# **Version 2.2.0**
+I'm now launching an update that been in the works for quite some time - v2.2.0 sees **WristTrack** jumping onto the _AI Bandwagon_ with the introduction of **Wrist Reason _Intelligence_**, a suite of tools aimed at improving the user experience.
 
-The sync in v2.0 works well (better than I had hoped!), but I identified some efficiencies to make it faster (and we all like speed, right!) as well as more fault tolerant.
+The first tool is something I've wanted to include for a long time - the ability to search for watch details to have them automatically populate when adding a new watch. You can either search by watch details (Make, model, serial number/SKU or free text notes) or by watch image... or a combination of each, and the AI response will return what it believes the watch is.
 
-I also spent a bit more time working on WristTrack's large screen support - being able to run it on a tablet is great,but my initial build pretty much just scaled things to the bigger screens and added more columns in the watch grids... I felt I could make better use of the extra space available, so I've made a series of improvements:
- * Pages showing multiple charts (e.g Collections Stats and Wrist Recap) now switch to a column layout on a larger screen, showing charts side by side.
- * For Pro users, the Time Setting page shows the Moon phase and GMT systems side by side if space allows (and as an added little bonus, on a bigger screen there's a realistic Earth image above the GMT section, to mirror the realistic moon of the moon phase section!)
- * Navigation bars are shorter and move to the side, rather than being stretched across the whole screen (the behaviour and side can also be adjusted in Settings > App Preferences if you prefer a left, right or centered option)
- * The iPhone Duo, when closed, has a _kinda weird_ screen shape, so to maximise usability when closed the navigation bar shifts vertically to the wide 'notification' column on the right, instead of sitting at the bottom of the screen.
+Now, I've seen other apps integrating image based watch search, usually confidently declaring that you can add a watch with just an image... and honestly, I've often been disappointed with the results. AI is good at identifying common, big brand watches, but isn't always great at identifying different variants of the same model (e.g. watches that have minor changes year on year, or that are available in different sizes - how do you know if a watch is 38mm or 40mm from an image if everyone has differently sized wrists?)
+I'm not going to claim my system is any better, however by allowing you to add _both_ an image, and additional context (e.g. snap a pic and add a quick description, e.g. "39mm Highlander") can _massively_ improve the accuracy of the results - always check the details returned though!
 
- The combination of these changes hopefully makes the big-screen experience even better (I've loved using the app on my MacBook Pro, running the iPad version available via the Mac App Store!)
+The second set of AI tools... _is a secret_, but I'll update this note when I turn it on in in the new year!
 
- Of course I didn't stop there though...
+Whilst talking about AI I feel I should also mention costs, as AI doesn't come for free unfortunately - but I have made sure to make it available to all users in as fair a manner as possible.
+All WristTrack Pro users get access to the AI tools completely free, without being tied into a subscription _(I would really appreciate if you'd consider making a follow up donation every year to keep the app going if you can though!)_, whilst free users will now have a new 'AI Credits Wallet' available to fund the use of AI tools (which syncs to your cloud account and between devices if you use a phone and tablet to access _WristTrack_).
+Free users will be able to earn credits by watching rewarded ads, saving up to 10 credits, and then use them to trigger the AI tools - I honestly wish I didn't have to do this, but it's the only way to make the financials work (and depending on your region and the ads you'll see, in some cases I'm potentially barely breaking even...)
 
- Charts in Collection view and Wrist Recap that are based on partial data (e.g. Watch Category, where not all watches have the info populated) now let you know this and give you a shortcut to the data completeness view.
+You know how important fairness and an unobtrusive ad experience is to me though, so if you don't want to use AI credits (or if you're a Pro user and just want to use a more powerful AI model...) then I have also implemented a _BYOK (Bring your own Key)_ system - sign up for your own AI API account with Google, Anthropic or OpenAI and then connect that up to WristTrack to totally bypass _my AI system_ and have the app speak directly to your own choice of model (be aware, you'll then be responsible for your own billing with the AI model providers - see the FAQ section for more info).
 
- I've added a sync status page in the sidebar > app data, that lets you see the current sync status with more detail than the small on-screen icon (as well as providing a legend of all available statuses).
+**What if I hate AI?** I can hear some of you say (and I think that's a very valid question!) - if you don't want the AI tools to show _at all_ in the app, then you can check out the new section in _Settings > App Preferences > AI Features_ and just turn it all off.
 
- I also built a fully functioning data import functionality (I actually started this _months ago_ and then shelved it as felt a bit stuck and needed to get a patch out...) - this feature is long overdue, and allows you to input data from a spreadsheet or from another app easily - I even pre-generated an AI prompt that you can copy and paste along with your spreadsheet to help get it into a format that WristTrack can ingest!
+Of course I didn't stop there!
 
- There are a few other bug fixes and improvements, but that feels like _the big stuff_ this time.
- As always I hope you're enjoying the app, feel free to drop me a message or mail if you have any thoughts or suggestions you'd like to share!
+This update also brings a new onboarding experience - brand new users now see a new onboarding flow when they first open the app, starting with a page letting them pick the language they wanting the app to use, giving updates on some of the key features (such as a summary of AI features and details of cloud sync) and ending with the ability to set their preferred currency and some other optional options.
+
+I've also added new **Share Cards** to Wrist Recap - when you check your monthly or annual stats you'll now see a small 'share' button - pressing this opens a new screen letting you generate and customise a share card, eitehr in small portrait size (great of instagram posts) or a larger 'story' size (great for instagram stories).
+
+The card shows your top three watches, some highlights of the period (total wear count, number of watches worn, % of wrist time the top watch got and the longest wear streak in the period) along with a little bar chart with the top 3 or 6 watches (depending on size selected)... you can even add a custom image as a background, and switch between a light and dark theme, so everyones cards can look different!
+It felt like I spent ages getting the layout right, so I'd love to hear your thoughts on this, and can't wait to see the cards popping up on the social networks soon!
+
+Finally, I made some amendments to the calendar screen... I've tried a few different options to make the view work better on various screen sizes in recent releases, but they've led to as many issues as they solved, so I've done a little refactoring:
+* The screen now has three distinct tabs (removing the weird button to switch to the warranty/servicing schedule).
+* The calendars add/remove wear buttons now sit side by side, rather than vertically split.
+* The warranty/servicing list view has been replaced with a timeline view, showing all tracked past and future dates.
+* I added a new 'image scrubber' page, that lets you slide a slider back to show an image of the watch worn on any previous date.
+
+So that's version 2.2.0 _in a fairly big nutshell_ - if you've read this far, thanks for giving up your time! As always I'd love to hear your thoughts on the latest updates!
 
 
 #### What's New
- - Faster, more robust synchronise
- - Improved screen layouts on tablets & foldables
- - New chart types available for all Charts
- - Charts based on partial data (e.g. fields not fully populated in the collection) now highlight This
- - Data import via CSV added
+ - Wrist Reason _Search_
+ - Wrist Reason _[redacted]_ - Check back in January when other tools come online!
+ - New share cards for Wrist Recap - Quickly share your monthly stats to your favourite social platform
+ - Added a new scrubbable timeline view to the Calendar section - swipe through your year to see what you wore on any day.
+ - New and improved user onboarding journey - get a better intro to the app and pick key settings like language and currency during onboarding.
+
 
 
 #### Improvements
- - Watchbox header now hides on scroll, giving more screen space for your Collection
- - [Pro] GMT records can be re-ordered
- - Sync status page added, showing all possible status icons
+ - Amended the layout of the calendar page, and split out a new timeline view and servicing/warranty timeline page
 
 #### Bug fixes
- - Colour charts now resize gracefully based on the number of data points _(I know I said this was in v2.0, but looks like I missed the commit!)_
- - Back gesture navigation works again on the Watch page when on iOS
- - Fixed an issue that prevented dates and watches being selected on the Calendar view
+ - Fixed some hidden 'crashes' identified via crash Logs
+ - Fixed an issue where when adding an avatar it didn't show immediately
+
 
 
 ### `Previous versions`
 
+ - [v2.1.0](#version-210)
  - [v2.0](#version-200)
  - [v1.20.0](#version-1200)
  - [v1.19.7](#version-1197)
@@ -84,6 +95,51 @@ I also spent a bit more time working on WristTrack's large screen support - bein
  - [v1.0](#version-10)
 
  <br>
+
+ # **Version 2.1.0**
+ Hot on the heels of the v2.0 update comes v2.1, which this time _is more evolution than revolution!_
+
+ The sync in v2.0 works well (better than I had hoped!), but I identified some efficiencies to make it faster (and we all like speed, right!) as well as more fault tolerant.
+
+ I also spent a bit more time working on WristTrack's large screen support - being able to run it on a tablet is great,but my initial build pretty much just scaled things to the bigger screens and added more columns in the watch grids... I felt I could make better use of the extra space available, so I've made a series of improvements:
+  * Pages showing multiple charts (e.g Collections Stats and Wrist Recap) now switch to a column layout on a larger screen, showing charts side by side.
+  * For Pro users, the Time Setting page shows the Moon phase and GMT systems side by side if space allows (and as an added little bonus, on a bigger screen there's a realistic Earth image above the GMT section, to mirror the realistic moon of the moon phase section!)
+  * Navigation bars are shorter and move to the side, rather than being stretched across the whole screen (the behaviour and side can also be adjusted in Settings > App Preferences if you prefer a left, right or centered option)
+  * The iPhone Duo, when closed, has a _kinda weird_ screen shape, so to maximise usability when closed the navigation bar shifts vertically to the wide 'notification' column on the right, instead of sitting at the bottom of the screen.
+
+  The combination of these changes hopefully makes the big-screen experience even better (I've loved using the app on my MacBook Pro, running the iPad version available via the Mac App Store!)
+
+  Of course I didn't stop there though...
+
+  Charts in Collection view and Wrist Recap that are based on partial data (e.g. Watch Category, where not all watches have the info populated) now let you know this and give you a shortcut to the data completeness view.
+
+  I've added a sync status page in the sidebar > app data, that lets you see the current sync status with more detail than the small on-screen icon (as well as providing a legend of all available statuses).
+
+  I also built a fully functioning data import functionality (I actually started this _months ago_ and then shelved it as felt a bit stuck and needed to get a patch out...) - this feature is long overdue, and allows you to input data from a spreadsheet or from another app easily - I even pre-generated an AI prompt that you can copy and paste along with your spreadsheet to help get it into a format that WristTrack can ingest!
+
+  There are a few other bug fixes and improvements, but that feels like _the big stuff_ this time.
+  As always I hope you're enjoying the app, feel free to drop me a message or mail if you have any thoughts or suggestions you'd like to share!
+
+
+ #### What's New
+  - Faster, more robust synchronise
+  - Improved screen layouts on tablets & foldables
+  - New chart types available for all Charts
+  - Charts based on partial data (e.g. fields not fully populated in the collection) now highlight This
+  - Data import via CSV added
+
+
+ #### Improvements
+  - Watchbox header now hides on scroll, giving more screen space for your Collection
+  - [Pro] GMT records can be re-ordered
+  - Sync status page added, showing all possible status icons
+
+ #### Bug fixes
+  - Colour charts now resize gracefully based on the number of data points _(I know I said this was in v2.0, but looks like I missed the commit!)_
+  - Back gesture navigation works again on the Watch page when on iOS
+  - Fixed an issue that prevented dates and watches being selected on the Calendar view
+
+
 
  # **Version 2.0.0**
  Over four years on from WristTrack v1.0 I'm releasing an update so big that it feels like it justifies a _major_ version bump, taking us up to **WristTrack 2.0**
