@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Authorize AI Access — WristTrack</title>
+  <style>
+    :root {
+      --brand: #39a5c0;
+      --brand-hover: #2d8ca4;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --text: #141c24;
+      --muted: #576775;
+      --border: #dde4eb;
+      --danger: #c93b3b;
+      --danger-bg: #fef2f2;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0c36d;
+      --warn-text: #7a5200;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e141a;
+        --card: #161f28;
+        --text: #eef3f7;
+        --muted: #98a9b8;
+        --border: #273543;
+        --danger: #f87171;
+        --danger-bg: #2e1619;
+        --warn-bg: #2b2312;
+        --warn-border: #70551d;
+        --warn-text: #f3cc7a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      line-height: 1.45;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .env-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    h1 {
+      font-size: 1.25rem;
+      margin: 0 0 8px 0;
+    }
+    p {
+      margin: 0 0 14px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger);
+    }
+    .alert-info {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label.input-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg); }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .divider {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 14px 0;
+      position: relative;
+    }
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .scope-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .scope-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .scope-item.locked { cursor: default; opacity: 0.92; }
+    .scope-item input { margin-top: 3px; accent-color: var(--brand); }
+    .scope-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scope-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .tag-req { background: rgba(57, 165, 192, 0.16); color: var(--brand); }
+    .tag-priv { background: var(--warn-bg); color: var(--warn-text); }
+    .user-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--brand);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      font-size: 0.84rem;
+    }
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="header">
+      <div class="brand">
+        <img src="/app-icon.png" alt="WristTrack App Icon" width="32" height="32" style="border-radius:8px; border:1px solid rgba(255,255,255,0.1);" />
+        <span>WristTrack</span>
+      </div>
+      <span id="envBadge" class="env-badge hidden">Dev</span>
+    </div>
+
+    <div id="statusBox" class="alert alert-error hidden"></div>
+    <div id="infoBox" class="alert alert-info hidden"></div>
+
+    <!-- Loading View -->
+    <section id="loadingView">
+      <h1>Validating request…</h1>
+      <p>Verifying the requesting application and PKCE parameters.</p>
+    </section>
+
+    <!-- Sign-In View -->
+    <section id="authView" class="hidden">
+      <h1>Sign in to WristTrack</h1>
+      <p>
+        <strong id="authClientName">An AI application</strong> is requesting read-only access to your WristTrack collection.
+      </p>
+
+      <form id="passwordForm">
+        <div class="field">
+          <label class="input-label" for="emailInput">Email</label>
+          <input id="emailInput" type="email" autocomplete="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label class="input-label" for="passwordInput">Password</label>
+          <input id="passwordInput" type="password" autocomplete="current-password" required />
+        </div>
+        <button id="signInBtn" type="submit" class="btn btn-primary">Sign In with Email</button>
+      </form>
+
+      <div class="divider">or continue with</div>
+      <div class="social-row">
+        <button id="appleBtn" type="button" class="btn btn-secondary">Apple</button>
+        <button id="googleBtn" type="button" class="btn btn-secondary">Google</button>
+      </div>
+    </section>
+
+    <!-- Consent View -->
+    <section id="consentView" class="hidden">
+      <h1>Authorize <span id="consentClientName">AI Assistant</span></h1>
+      <p>Choose which read-only WristTrack data this application may access. You can revoke access anytime in WristTrack Settings.</p>
+
+      <div class="user-pill">
+        <span id="signedInEmail">Signed in</span>
+        <button id="signOutBtn" type="button" class="link-btn">Switch account</button>
+      </div>
+
+      <div class="scope-list">
+        <label class="scope-item locked">
+          <input type="checkbox" checked disabled data-scope="collection:read" />
+          <span style="display:block">
+            <span class="scope-title">Collection, Wears &amp; Accuracy <span class="tag tag-req">Required</span></span>
+            <span class="scope-desc" style="display:block">Brand, model, reference, specs, wear history, accuracy stats, and service reminders.</span>
+          </span>
+        </label>
+
+        <label class="scope-item">
+          <input type="checkbox" id="scopeFinancials" data-scope="financials:read" />
+          <span style="display:block">
+            <span class="scope-title">Financials <span class="tag tag-priv">Optional</span></span>
+            <span class="scope-desc" style="display:block">Purchase prices, estimated values, sold prices, and dealer/buyer details. Off by default.</span>
+          </span>
+        </label>
+
+        <label class="scope-item">
+          <input type="checkbox" id="scopeSerials" data-scope="serials:read" />
+          <span style="display:block">
+            <span class="scope-title">Serial Numbers <span class="tag tag-priv">Optional</span></span>
+            <span class="scope-desc" style="display:block">Watch serial numbers. Keep off unless you specifically need them.</span>
+          </span>
+        </label>
+
+        <label class="scope-item">
+          <input type="checkbox" id="scopeNotes" data-scope="notes:read" />
+          <span style="display:block">
+            <span class="scope-title">Personal Notes <span class="tag tag-priv">Optional</span></span>
+            <span class="scope-desc" style="display:block">Free-text notes saved on your watches.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button id="denyBtn" type="button" class="btn btn-secondary">Cancel</button>
+        <button id="approveBtn" type="button" class="btn btn-primary">Approve Access</button>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Read-only access only. Connected apps can never edit or delete your watches.
+    </div>
+  </main>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    const STORAGE_KEY = "wristtrack_oauth_pending_params_v1";
+
+    const $ = (id) => document.getElementById(id);
+    const loadingView = $("loadingView");
+    const authView = $("authView");
+    const consentView = $("consentView");
+    const statusBox = $("statusBox");
+    const infoBox = $("infoBox");
+    const envBadge = $("envBadge");
+
+    function showError(msg) {
+      statusBox.textContent = msg;
+      statusBox.classList.remove("hidden");
+    }
+    function clearError() {
+      statusBox.textContent = "";
+      statusBox.classList.add("hidden");
+    }
+    function showInfo(msg) {
+      infoBox.textContent = msg;
+      infoBox.classList.remove("hidden");
+    }
+    function showView(view) {
+      loadingView.classList.add("hidden");
+      authView.classList.add("hidden");
+      consentView.classList.add("hidden");
+      view.classList.remove("hidden");
+    }
+
+    function readOAuthParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has("client_id") && urlParams.has("redirect_uri")) {
+        const snapshot = {
+          client_id: urlParams.get("client_id") || "",
+          redirect_uri: urlParams.get("redirect_uri") || "",
+          response_type: urlParams.get("response_type") || "code",
+          code_challenge: urlParams.get("code_challenge") || "",
+          code_challenge_method: urlParams.get("code_challenge_method") || "S256",
+          state: urlParams.get("state") || "",
+          scope: urlParams.get("scope") || "collection:read",
+          env: urlParams.get("env") || "prod",
+          oauth_base: urlParams.get("oauth_base") || "",
+        };
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+        return snapshot;
+      }
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          return JSON.parse(saved);
+        } catch {
+          return null;
+        }
+      }
+      return null;
+    }
+
+    function resolveOAuthServerBase(params) {
+      // Allow explicit safe WristTrack / Supabase Dev override for pre-DNS testing
+      if (params.oauth_base) {
+        try {
+          const parsed = new URL(params.oauth_base);
+          const host = parsed.hostname.toLowerCase();
+          if (
+            parsed.protocol === "https:" &&
+            (host.endsWith(".wristtrack.app") || host === "cuaajzqmnduzbjfmsusc.supabase.co")
+          ) {
+            return params.oauth_base.replace(/\/+$/, "");
+          }
+        } catch {
+          // fall through to defaults
+        }
+      }
+      return params.env === "dev"
+        ? "https://dev-mcp.wristtrack.app"
+        : "https://mcp.wristtrack.app";
+    }
+
+    async function init() {
+      const params = readOAuthParams();
+      if (!params || !params.client_id || !params.redirect_uri) {
+        showView(loadingView);
+        loadingView.querySelector("h1").textContent = "Invalid Authorization Request";
+        loadingView.querySelector("p").textContent =
+          "Missing OAuth parameters (client_id, redirect_uri, code_challenge). Start connecting from Claude, ChatGPT, or your MCP client.";
+        return;
+      }
+
+      if (params.env === "dev") {
+        envBadge.classList.remove("hidden");
+      }
+
+      const oauthBase = resolveOAuthServerBase(params);
+      const contextUrl = new URL(`${oauthBase}/oauth/authorize-context`);
+      contextUrl.searchParams.set("client_id", params.client_id);
+      contextUrl.searchParams.set("redirect_uri", params.redirect_uri);
+      contextUrl.searchParams.set("response_type", params.response_type);
+      contextUrl.searchParams.set("code_challenge", params.code_challenge);
+      contextUrl.searchParams.set("code_challenge_method", params.code_challenge_method);
+      contextUrl.searchParams.set("scope", params.scope);
+
+      let ctx;
+      try {
+        const res = await fetch(contextUrl.toString(), { method: "GET" });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error_description || data.error || "Invalid OAuth client request.");
+        }
+        ctx = data;
+      } catch (err) {
+        loadingView.querySelector("h1").textContent = "Authorization Error";
+        loadingView.querySelector("p").textContent =
+          "Could not verify the requesting application.";
+        showError(err.message || String(err));
+        return;
+      }
+
+      $("authClientName").textContent = ctx.client_name;
+      $("consentClientName").textContent = ctx.client_name;
+
+      const supabase = createClient(ctx.supabase_url, ctx.supabase_anon_key, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      });
+
+      const refreshSessionUi = async () => {
+        clearError();
+        const { data: sessionData } = await supabase.auth.getSession();
+        const session = sessionData?.session;
+        if (session?.user && !session.user.is_anonymous) {
+          $("signedInEmail").textContent = session.user.email || "Signed in";
+          showView(consentView);
+        } else {
+          showView(authView);
+        }
+      };
+
+      supabase.auth.onAuthStateChange((_event, session) => {
+        if (session?.user && !session.user.is_anonymous) {
+          $("signedInEmail").textContent = session.user.email || "Signed in";
+          showView(consentView);
+        }
+      });
+
+      await refreshSessionUi();
+
+      // Email + Password sign-in
+      $("passwordForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        clearError();
+        const btn = $("signInBtn");
+        btn.disabled = true;
+        btn.textContent = "Signing in…";
+        try {
+          const { error } = await supabase.auth.signInWithPassword({
+            email: $("emailInput").value.trim(),
+            password: $("passwordInput").value,
+          });
+          if (error) throw error;
+          await refreshSessionUi();
+        } catch (err) {
+          showError(err.message || "Sign in failed.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Sign In with Email";
+        }
+      });
+
+      const startSocialLogin = async (provider) => {
+        clearError();
+        const redirectTo = window.location.origin + window.location.pathname;
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider,
+          options: { redirectTo },
+        });
+        if (error) showError(error.message || `Could not start ${provider} sign-in.`);
+      };
+
+      $("appleBtn").addEventListener("click", () => startSocialLogin("apple"));
+      $("googleBtn").addEventListener("click", () => startSocialLogin("google"));
+
+      $("signOutBtn").addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        showView(authView);
+      });
+
+      $("denyBtn").addEventListener("click", () => {
+        sessionStorage.removeItem(STORAGE_KEY);
+        const cb = new URL(params.redirect_uri);
+        cb.searchParams.set("error", "access_denied");
+        if (params.state) cb.searchParams.set("state", params.state);
+        window.location.assign(cb.toString());
+      });
+
+      $("approveBtn").addEventListener("click", async () => {
+        clearError();
+        const btn = $("approveBtn");
+        btn.disabled = true;
+        btn.textContent = "Authorizing…";
+        try {
+          const { data: sessionData } = await supabase.auth.getSession();
+          const accessToken = sessionData?.session?.access_token;
+          if (!accessToken) {
+            showView(authView);
+            throw new Error("Your session expired. Please sign in again.");
+          }
+
+          const scopes = ["collection:read"];
+          if ($("scopeFinancials").checked) scopes.push("financials:read");
+          if ($("scopeSerials").checked) scopes.push("serials:read");
+          if ($("scopeNotes").checked) scopes.push("notes:read");
+
+          const approveUrl = `${oauthBase}/oauth/approve`;
+          const res = await fetch(approveUrl, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              client_id: params.client_id,
+              redirect_uri: params.redirect_uri,
+              code_challenge: params.code_challenge,
+              code_challenge_method: params.code_challenge_method,
+              state: params.state || null,
+              scopes,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.error_description || data.error || "Authorization failed.");
+          }
+
+          sessionStorage.removeItem(STORAGE_KEY);
+          showInfo(`Authorized! Redirecting back to ${ctx.client_name}…`);
+          window.location.assign(data.redirect_url);
+        } catch (err) {
+          showError(err.message || String(err));
+          btn.disabled = false;
+          btn.textContent = "Approve Access";
+        }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

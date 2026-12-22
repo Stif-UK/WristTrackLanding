@@ -22,6 +22,9 @@
     "text": "WristTrack 2.1 is live - improved large screen support & More →",
     "href": "/changelog"
 },
+"publicApi": {
+  "enabled": false
+},
   "features": [
     {
       "title": "Manage Your Watch Collection",

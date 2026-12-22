@@ -1,0 +1,429 @@
+---
+import Layout from '../../../layouts/BaseLayout.astro';
+import site from '../../../data/site.json';
+
+const isPublicApiLaunched =
+  import.meta.env.PUBLIC_SHOW_API_NAV === 'true' ||
+  Boolean((site as { publicApi?: { enabled?: boolean } }).publicApi?.enabled);
+
+const geminiSnippet = `{
+  "mcpServers": {
+    "wristtrack": {
+      "httpUrl": "https://mcp.wristtrack.app/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_WRISTTRACK_API_KEY"
+      }
+    }
+  }
+}`;
+
+const sheetsSnippet = `function syncWristTrackWatches() {
+  const apiKey = PropertiesService.getScriptProperties().getProperty('WRISTTRACK_API_KEY');
+  const res = UrlFetchApp.fetch('https://api.wristtrack.app/v1/watches?limit=200', {
+    headers: { Authorization: 'Bearer ' + apiKey }
+  });
+  const payload = JSON.parse(res.getContentText());
+  const rows = [['Brand', 'Model', 'Reference', 'Wear Count', 'Last Worn']];
+  payload.data.forEach(w => rows.push([w.brand, w.model, w.reference || '', w.wear_count, w.last_worn_at || '']));
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  sheet.clearContents();
+  sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
+}`;
+
+const powerBiSnippet = `let
+  BaseUrl = "https://api.wristtrack.app/v1/watches?limit=200",
+  Source = Json.Document(Web.Contents(BaseUrl, [
+    Headers = [Authorization = "Bearer YOUR_API_KEY"]
+  ])),
+  Data = Source[data],
+  ToTable = Table.FromList(Data, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+  Expanded = Table.ExpandRecordColumn(ToTable, "Column1",
+    {"id", "brand", "model", "reference", "case_diameter_mm", "wear_count", "last_worn_at"})
+in
+  Expanded`;
+
+const pythonSnippet = `import os, requests, pandas as pd
+
+headers = {"Authorization": f"Bearer {os.environ['WRISTTRACK_API_KEY']}"}
+watches = []
+cursor = None
+
+while True:
+    params = {"limit": 200, **({"cursor": cursor} if cursor else {})}
+    res = requests.get("https://api.wristtrack.app/v1/watches", headers=headers, params=params, timeout=15)
+    res.raise_for_status()
+    body = res.json()
+    watches.extend(body["data"])
+    if not body["pagination"]["has_more"]:
+        break
+    cursor = body["pagination"]["next_cursor"]
+
+df = pd.DataFrame(watches)
+print(df[["brand", "model", "wear_count"]].head())`;
+
+const scalarConfig = JSON.stringify({
+  theme: 'kepler',
+  layout: 'modern',
+  hideDownloadButton: false,
+  customCss: ':root { --scalar-custom-header-height: 65px; }',
+});
+---
+
+<Layout
+  title="Developer Docs & Public API — WristTrack"
+  description="Connect Claude, ChatGPT, Gemini CLI, Google Sheets, Power BI, Grafana, and Python to your WristTrack watch collection via MCP and REST API."
+  noindex={!isPublicApiLaunched}
+>
+  <section class="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div class="max-w-3xl">
+        <div class="mb-4 flex flex-wrap gap-2">
+          {!isPublicApiLaunched && (
+            <span class="rounded-full border border-amber-500/40 bg-amber-950/50 px-3 py-1 text-xs font-semibold text-amber-200">
+              Closed Beta Preview
+            </span>
+          )}
+          <span class="rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
+            Read-Only v1
+          </span>
+          <span class="rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
+            MCP + OAuth 2.1
+          </span>
+          <span class="rounded-full bg-brand-500/15 px-3 py-1 text-xs font-semibold text-brand-400">
+            OpenAPI 3.1
+          </span>
+        </div>
+        <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          WristTrack Public API &amp; AI Connector
+        </h1>
+        <p class="mt-3 text-base leading-relaxed text-slate-400">
+          Query your synced watch collection, wear rotation analytics, and accuracy logs from
+          Claude, ChatGPT, Gemini CLI, Google Sheets, Power BI, Grafana, or Python. All endpoints
+          are strictly read-only and respect granular privacy scopes.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="#guides"
+          class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-brand-500 hover:text-white sm:text-sm"
+        >
+          Setup Guides
+        </a>
+        <a
+          href="#reference"
+          class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-brand-500 hover:text-white sm:text-sm"
+        >
+          REST Reference
+        </a>
+        <a
+          href="/showcase"
+          class="rounded-full bg-brand-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-brand-400 sm:text-sm"
+        >
+          Community Showcase →
+        </a>
+      </div>
+    </div>
+
+    <!-- Base Endpoint Cards -->
+    <div id="mcp" class="mt-8 grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+        <h2 class="text-base font-bold text-white">AI Connector (MCP Server)</h2>
+        <p class="mt-1 text-sm text-slate-400">
+          Included with WristTrack Pro &amp; Data API. Supports OAuth 2.1 PKCE auto-discovery.
+        </p>
+        <div class="mt-4 flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5">
+          <code id="mcp-url" class="truncate text-xs text-slate-200 sm:text-sm">
+            https://mcp.wristtrack.app/mcp
+          </code>
+          <button
+            type="button"
+            data-copy="mcp-url"
+            class="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-brand-400 cursor-pointer"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
+        <h2 class="text-base font-bold text-white">REST API Base URL</h2>
+        <p class="mt-1 text-sm text-slate-400">
+          <code class="text-slate-200">/v1/summary</code> is included with Pro; full datasets &amp;
+          photo URLs require Data API.
+        </p>
+        <div class="mt-4 flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950 px-3.5 py-2.5">
+          <code id="rest-url" class="truncate text-xs text-slate-200 sm:text-sm">
+            https://api.wristtrack.app/v1
+          </code>
+          <button
+            type="button"
+            data-copy="rest-url"
+            class="shrink-0 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-brand-400 cursor-pointer"
+          >
+            Copy
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick-Start Integration Guides -->
+  <section id="guides" class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <h2 class="text-2xl font-bold tracking-tight text-white">Quick-Start Integration Guides</h2>
+
+    <div class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Integration Guides">
+      <button class="api-tab-btn" role="tab" aria-selected="true" data-tab="claude">Claude</button>
+      <button class="api-tab-btn" role="tab" aria-selected="false" data-tab="chatgpt">ChatGPT</button>
+      <button class="api-tab-btn" role="tab" aria-selected="false" data-tab="gemini">Gemini</button>
+      <button class="api-tab-btn" role="tab" aria-selected="false" data-tab="sheets">Google Sheets</button>
+      <button class="api-tab-btn" role="tab" aria-selected="false" data-tab="powerbi">Power BI</button>
+      <button class="api-tab-btn" role="tab" aria-selected="false" data-tab="grafana">Grafana</button>
+      <button class="api-tab-btn" role="tab" aria-selected="false" data-tab="python">Python</button>
+    </div>
+
+    <div class="mt-4">
+      <div class="api-tab-panel active rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-claude">
+        <h3 class="text-lg font-bold text-white">Claude (Web, Mobile &amp; Desktop)</h3>
+        <p class="mt-2 text-sm text-slate-300">
+          <strong class="text-white">No API key required.</strong> Claude uses OAuth 2.1 PKCE
+          automatically via MCP.
+        </p>
+        <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-300">
+          <li>
+            Open Claude Settings &rarr; <strong class="text-white">Connectors</strong> &rarr;
+            <strong class="text-white">Add custom connector</strong>.
+          </li>
+          <li>
+            Enter Name: <code class="rounded bg-slate-950 px-1.5 py-0.5 text-brand-300">WristTrack</code>
+            and Remote MCP URL:
+            <code class="rounded bg-slate-950 px-1.5 py-0.5 text-brand-300">https://mcp.wristtrack.app/mcp</code>.
+          </li>
+          <li>
+            Click <strong class="text-white">Connect</strong>. Sign in to your WristTrack cloud
+            account on <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">wristtrack.app/oauth/authorize</code>
+            and choose which read-only scopes to share.
+          </li>
+          <li>
+            Try asking:
+            <em class="text-slate-200">
+              "Which watches haven't I worn in 60 days, and which of my divers keeps the best time?"
+            </em>
+          </li>
+        </ol>
+      </div>
+
+      <div class="api-tab-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-chatgpt">
+        <h3 class="text-lg font-bold text-white">ChatGPT (MCP Connector or Custom GPT)</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          <strong class="text-white">Option A (MCP Connector):</strong> In ChatGPT Connectors /
+          Developer Mode, add Remote MCP Server
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-brand-300">https://mcp.wristtrack.app/mcp</code>
+          and complete OAuth sign-in.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          <strong class="text-white">Option B (Custom GPT Action):</strong> Create a Custom GPT
+          &rarr; Actions &rarr; Import from URL:
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-brand-300">https://api.wristtrack.app/openapi.json</code>,
+          then configure Authentication as <strong class="text-white">Bearer API Key</strong> using
+          a key generated in WristTrack &rarr; Settings &rarr; API &amp; AI Access.
+        </p>
+      </div>
+
+      <div class="api-tab-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-gemini">
+        <h3 class="text-lg font-bold text-white">Google Gemini (Gemini CLI &amp; Developer SDK)</h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          <strong class="text-white">Note on Gemini Web / Mobile App:</strong> The consumer
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">gemini.google.com</code>
+          app does not yet support custom third-party Remote MCP connectors. Once Google opens
+          third-party MCP connectors for consumer Gemini,
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-brand-300">https://mcp.wristtrack.app/mcp</code>
+          will work automatically via OAuth 2.1.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          <strong class="text-white">Gemini CLI (Supported Now):</strong> Generate a read-only API
+          key in WristTrack &rarr; Settings &rarr; <strong class="text-white">API &amp; AI Access</strong>,
+          then add WristTrack to
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">~/.gemini/settings.json</code>:
+        </p>
+        <pre class="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-relaxed text-slate-200"><code>{geminiSnippet}</code></pre>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300">
+          <strong class="text-white">Gemini API / Google AI Studio:</strong> You can also import
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-brand-300">https://api.wristtrack.app/openapi.json</code>
+          or connect the MCP server from the official
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">google-genai</code> SDK.
+        </p>
+      </div>
+
+      <div class="api-tab-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-sheets">
+        <h3 class="text-lg font-bold text-white">Google Sheets (Apps Script)</h3>
+        <p class="mt-2 text-sm text-slate-300">
+          Create a read-only API key in WristTrack &rarr; Settings &rarr;
+          <strong class="text-white">API &amp; AI Access</strong>, then paste this into
+          <em>Extensions &rarr; Apps Script</em>:
+        </p>
+        <pre class="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-relaxed text-slate-200"><code>{sheetsSnippet}</code></pre>
+      </div>
+
+      <div class="api-tab-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-powerbi">
+        <h3 class="text-lg font-bold text-white">Power BI (Power Query M)</h3>
+        <p class="mt-2 text-sm text-slate-300">
+          Use <strong class="text-white">Get Data &rarr; Blank Query</strong> and paste the
+          following M script (replace
+          <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">YOUR_API_KEY</code>):
+        </p>
+        <pre class="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-relaxed text-slate-200"><code>{powerBiSnippet}</code></pre>
+      </div>
+
+      <div class="api-tab-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-grafana">
+        <h3 class="text-lg font-bold text-white">Grafana (Infinity Data Source)</h3>
+        <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-300">
+          <li>Install the official <strong class="text-white">Infinity</strong> data source plugin in Grafana.</li>
+          <li>Set Auth to <strong class="text-white">Bearer Token</strong> and paste your read-only WristTrack API key.</li>
+          <li>
+            Query
+            <code class="rounded bg-slate-950 px-1.5 py-0.5 text-brand-300">https://api.wristtrack.app/v1/wear-logs?from=2026-01-01&amp;limit=500</code>
+            with JSON root selector <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">data</code>.
+          </li>
+          <li>
+            Tip: Use a refresh interval of 15 minutes or longer and cache responses — WristTrack
+            returns <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">ETag</code>
+            headers for fast <code class="rounded bg-slate-950 px-1.5 py-0.5 text-slate-200">304 Not Modified</code> checks.
+          </li>
+        </ol>
+      </div>
+
+      <div class="api-tab-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-python">
+        <h3 class="text-lg font-bold text-white">Python &amp; pandas</h3>
+        <pre class="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-relaxed text-slate-200"><code>{pythonSnippet}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive OpenAPI Reference -->
+  <section id="reference" class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h2 class="text-2xl font-bold tracking-tight text-white">Interactive OpenAPI Reference</h2>
+      <a
+        href="https://api.wristtrack.app/openapi.json"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-semibold text-slate-200 transition hover:border-brand-500 hover:text-white"
+      >
+        Download openapi.json ↗
+      </a>
+    </div>
+
+    <div class="mt-4 min-h-[760px] overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
+      <script
+        is:inline
+        id="api-reference"
+        data-url="https://api.wristtrack.app/openapi.json"
+        data-configuration={scalarConfig}
+      ></script>
+      <script is:inline src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+    </div>
+  </section>
+
+  <!-- Brand Kit & Attribution Badges -->
+  <section id="brand" class="mx-auto max-w-6xl px-4 pt-4 pb-16 sm:px-6">
+    <div class="flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-slate-800 bg-slate-900/70 p-6">
+      <div>
+        <h2 class="text-lg font-bold text-white">Powered by WristTrack Badges</h2>
+        <p class="mt-1 text-sm text-slate-400">
+          Building a dashboard, template, or community tool? Use our official attribution badges and
+          submit your project to the
+          <a href="/showcase" class="text-brand-400 hover:underline">Community Showcase</a>.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="/brand/powered-by-wristtrack-dark.svg"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Download Dark SVG Badge"
+          class="transition hover:opacity-90"
+        >
+          <img
+            src="/brand/powered-by-wristtrack-dark.svg"
+            alt="Powered by WristTrack (Dark)"
+            width="156"
+            height="44"
+          />
+        </a>
+        <a
+          href="/brand/powered-by-wristtrack-light.svg"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Download Light SVG Badge"
+          class="transition hover:opacity-90"
+        >
+          <img
+            src="/brand/powered-by-wristtrack-light.svg"
+            alt="Powered by WristTrack (Light)"
+            width="156"
+            height="44"
+          />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .api-tab-btn {
+      border: 1px solid rgb(51 65 85);
+      background: rgb(15 23 42 / 0.8);
+      color: rgb(203 213 225);
+      border-radius: 9999px;
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .api-tab-btn:hover {
+      border-color: var(--color-brand-500, #39a5c0);
+      color: #ffffff;
+    }
+    .api-tab-btn[aria-selected='true'] {
+      background: var(--color-brand-500, #39a5c0);
+      border-color: var(--color-brand-500, #39a5c0);
+      color: #020617;
+    }
+    .api-tab-panel {
+      display: none;
+    }
+    .api-tab-panel.active {
+      display: block;
+    }
+  </style>
+
+  <script is:inline>
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy');
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (!el) return;
+        navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1600);
+        });
+      });
+    });
+
+    document.querySelectorAll('.api-tab-btn').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        document.querySelectorAll('.api-tab-btn').forEach((b) => {
+          b.setAttribute('aria-selected', String(b === tab));
+        });
+        document.querySelectorAll('.api-tab-panel').forEach((p) => {
+          p.classList.toggle('active', p.id === 'tab-' + target);
+        });
+      });
+    });
+  </script>
+</Layout>
