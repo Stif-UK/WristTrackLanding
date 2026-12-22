@@ -1,0 +1,77 @@
+name: Submit a Community Showcase Project
+description: Share your WristTrack dashboard, spreadsheet template, Grafana panel, or script with the community.
+title: "[Showcase] "
+labels: ["showcase-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for building with the WristTrack Public API!
+        Remember to never commit your personal API key (`wt_live_...`) to public repositories.
+  - type: input
+    id: title
+    attributes:
+      label: Project Title
+      placeholder: e.g. WristTrack Grafana Rotation Dashboard
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author Name or Handle
+      placeholder: e.g. @watchcollector
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - AI Prompt / MCP
+        - Power BI
+        - Google Sheets
+        - Grafana
+        - Home Assistant
+        - Script / CLI
+        - Web Dashboard
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Minimum WristTrack Tier Required
+      options:
+        - Pro (AI Agent)
+        - Data API
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Short Summary (1-2 sentences)
+      placeholder: What does your integration visualize or automate?
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Project / Demo / Template URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: repo_url
+    attributes:
+      label: Source Repository URL (Optional)
+      placeholder: https://github.com/...
+    validations:
+      required: false
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety & Attribution Checklist
+      options:
+        - label: My project contains NO hardcoded WristTrack API keys or private watch data.
+          required: true
+        - label: I understand community projects are listed as unofficial third-party builds.
+          required: true

@@ -1,0 +1,77 @@
+name: Monthly Showcase Link-Rot Check
+
+on:
+  schedule:
+    # Runs at 09:00 UTC on the 1st of every month
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify showcase URLs return HTTP 2xx/3xx
+        id: check
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const dir = "src/content/showcase";
+            if (!fs.existsSync(dir)) {
+              console.log("No showcase directory found; skipping.");
+              process.exit(0);
+            }
+            (async () => {
+              const failures = [];
+              const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+              for (const file of files) {
+                const entry = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+                for (const field of ["url", "repoUrl", "authorUrl"]) {
+                  const target = entry[field];
+                  if (!target) continue;
+                  try {
+                    const res = await fetch(target, {
+                      method: "GET",
+                      redirect: "follow",
+                      headers: { "User-Agent": "WristTrack-Showcase-LinkCheck/1.0" },
+                    });
+                    if (res.status >= 400) {
+                      failures.push(`${file} (${field}): HTTP ${res.status} -> ${target}`);
+                    }
+                  } catch (err) {
+                    failures.push(`${file} (${field}): ${err.message} -> ${target}`);
+                  }
+                }
+              }
+              if (failures.length > 0) {
+                console.error("Broken showcase links detected:\n" + failures.join("\n"));
+                fs.writeFileSync("broken-links.txt", failures.join("\n"));
+                process.exit(1);
+              }
+              console.log(`Checked ${files.length} showcase files: all links healthy.`);
+            })();
+          '
+
+      - name: Open issue on broken links
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.existsSync('broken-links.txt')
+              ? fs.readFileSync('broken-links.txt', 'utf8')
+              : 'Link check failed; see workflow run logs.';
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Broken links detected in Community Showcase',
+              body: `The monthly showcase link-rot check found broken URLs:\n\n\`\`\`\n${body}\n\`\`\``,
+              labels: ['maintenance']
+            });
