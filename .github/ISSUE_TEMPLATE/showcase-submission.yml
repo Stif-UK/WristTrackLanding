@@ -41,7 +41,7 @@ body:
     attributes:
       label: Minimum WristTrack Tier Required
       options:
-        - Pro (AI Agent)
+        - API & AI Access
         - Data API
     validations:
       required: true
