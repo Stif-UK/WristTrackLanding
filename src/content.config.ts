@@ -20,7 +20,7 @@ const showcase = defineCollection({
     summary: z.string().min(10).max(260),
     url: z.string().url(),
     repoUrl: z.string().url().optional(),
-    tierRequired: z.enum(['Pro (AI Agent)', 'Data API']),
+    tierRequired: z.enum(['API & AI Access', 'Data API', 'Pro (AI Agent)']),
     tags: z.array(z.string().max(24)).max(6).default([]),
     featured: z.boolean().default(false),
     addedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),

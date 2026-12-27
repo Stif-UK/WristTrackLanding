@@ -1,0 +1,102 @@
+---
+interface Props {
+  title: string;
+  badge?: string;
+  variant?: 'brand' | 'amber';
+  ctaText?: string;
+  ctaHref?: string;
+  ctaExternal?: boolean;
+}
+
+const {
+  title,
+  badge,
+  variant = 'brand',
+  ctaText,
+  ctaHref,
+  ctaExternal,
+} = Astro.props;
+
+const isExternal = ctaExternal ?? Boolean(ctaHref && /^https?:\/\//.test(ctaHref));
+
+const styles = {
+  brand: {
+    container:
+      'border-brand-500/35 bg-gradient-to-br from-brand-900/45 via-slate-900/95 to-slate-950',
+    glow: 'bg-brand-500/20',
+    badge: 'bg-brand-500/15 text-brand-300 ring-brand-500/30',
+    body: 'text-slate-300 [&_a]:text-brand-300 hover:[&_a]:text-brand-200',
+    cta: 'bg-brand-500 text-slate-950 hover:bg-brand-400',
+  },
+  amber: {
+    container:
+      'border-amber-500/40 bg-gradient-to-br from-amber-950/45 via-slate-900/95 to-slate-950',
+    glow: 'bg-amber-500/15',
+    badge: 'bg-amber-500/15 text-amber-200 ring-amber-400/35',
+    body: 'text-amber-100/90 [&_a]:text-amber-200 hover:[&_a]:text-amber-100',
+    cta: 'bg-amber-400 text-slate-950 hover:bg-amber-300',
+  },
+}[variant];
+---
+
+<aside
+  aria-label={badge ?? title}
+  class:list={[
+    'not-prose relative mb-10 overflow-hidden rounded-3xl border p-6 shadow-lg sm:p-8',
+    styles.container,
+  ]}
+>
+  <div
+    aria-hidden="true"
+    class:list={[
+      'pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full blur-3xl',
+      styles.glow,
+    ]}
+  ></div>
+
+  <div class="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+    <div class="min-w-0">
+      {badge && (
+        <span
+          class:list={[
+            'inline-flex items-center rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ring-1 ring-inset',
+            styles.badge,
+          ]}
+        >
+          {badge}
+        </span>
+      )}
+
+      <h2 class="mt-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
+        {title}
+      </h2>
+
+      {Astro.slots.has('default') && (
+        <div
+          class:list={[
+            'mt-2.5 space-y-2 text-sm leading-relaxed sm:text-base [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 [&_strong]:font-semibold [&_strong]:text-white',
+            styles.body,
+          ]}
+        >
+          <slot />
+        </div>
+      )}
+    </div>
+
+    {ctaText && ctaHref && (
+      <div class="shrink-0">
+        <a
+          href={ctaHref}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+          class:list={[
+            'inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-bold shadow-sm transition',
+            styles.cta,
+          ]}
+        >
+          {ctaText}
+        </a>
+      </div>
+    )}
+  </div>
+</aside>
