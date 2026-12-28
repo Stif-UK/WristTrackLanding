@@ -19,12 +19,19 @@ const geminiSnippet = `{
 
 const sheetsSnippet = `function syncWristTrackWatches() {
   const apiKey = PropertiesService.getScriptProperties().getProperty('WRISTTRACK_API_KEY');
+  if (!apiKey) throw new Error('Set WRISTTRACK_API_KEY in Project Settings > Script Properties');
   const res = UrlFetchApp.fetch('https://api.wristtrack.app/v1/watches?limit=200', {
     headers: { Authorization: 'Bearer ' + apiKey }
   });
   const payload = JSON.parse(res.getContentText());
   const rows = [['Brand', 'Model', 'Reference', 'Wear Count', 'Last Worn']];
-  payload.data.forEach(w => rows.push([w.brand, w.model, w.reference || '', w.wear_count, w.last_worn_at || '']));
+  payload.data.forEach(w => rows.push([
+    w.manufacturer || '',
+    w.model || '',
+    w.reference_number || '',
+    w.wear_count ?? 0,
+    w.last_worn_date || ''
+  ]));
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   sheet.clearContents();
   sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
@@ -38,7 +45,7 @@ const powerBiSnippet = `let
   Data = Source[data],
   ToTable = Table.FromList(Data, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
   Expanded = Table.ExpandRecordColumn(ToTable, "Column1",
-    {"id", "brand", "model", "reference", "case_diameter_mm", "wear_count", "last_worn_at"})
+    {"id", "manufacturer", "model", "reference_number", "case_diameter", "wear_count", "last_worn_date"})
 in
   Expanded`;
 
@@ -59,7 +66,7 @@ while True:
     cursor = body["pagination"]["next_cursor"]
 
 df = pd.DataFrame(watches)
-print(df[["brand", "model", "wear_count"]].head())`;
+print(df[["manufacturer", "model", "wear_count"]].head())`;
 
 const scalarConfig = JSON.stringify({
   theme: 'kepler',
@@ -264,6 +271,11 @@ const scalarConfig = JSON.stringify({
           <em>Extensions &rarr; Apps Script</em>:
         </p>
         <pre class="mt-3 overflow-x-auto rounded-xl border border-slate-800 bg-slate-950 p-4 text-xs leading-relaxed text-slate-200"><code>{sheetsSnippet}</code></pre>
+        <ol class="mt-4 list-decimal space-y-1.5 pl-5 text-xs text-slate-400">
+          <li>In Apps Script, open <strong class="text-slate-200">Project Settings</strong> (gear icon) &rarr; <strong class="text-slate-200">Script Properties</strong> &rarr; add property <code class="rounded bg-slate-950 px-1 py-0.5 text-slate-200">WRISTTRACK_API_KEY</code> with your key.</li>
+          <li>Return to <strong class="text-slate-200">Editor</strong> (&lt;&gt;), click <strong class="text-slate-200">Save</strong>, select <code class="rounded bg-slate-950 px-1 py-0.5 text-slate-200">syncWristTrackWatches</code> in the top bar, and click <strong class="text-slate-200">Run</strong>.</li>
+          <li>Approve the one-time Google permissions prompt (<em>Advanced &rarr; Go to Untitled project</em>), then switch back to your sheet to see your watches populated.</li>
+        </ol>
       </div>
 
       <div class="api-tab-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-6" id="tab-powerbi">
