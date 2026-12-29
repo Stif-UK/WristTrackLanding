@@ -11,53 +11,40 @@ Got some suggestions for features, bug fixes or improvements you’d like to see
 <br>
 
 ### `Latest`
-# **Version 2.2.0**
-I'm now launching an update that been in the works for quite some time - v2.2.0 sees **WristTrack** jumping onto the _AI Bandwagon_ with the introduction of **Wrist Reason _Intelligence_**, a suite of tools aimed at improving the user experience.
+# **Version 2.3.0**
+This release will likely land very early in 2027, so I'll start with a quick **Happy New Year** to you all!
 
-The first tool is something I've wanted to include for a long time - the ability to search for watch details to have them automatically populate when adding a new watch. You can either search by watch details (Make, model, serial number/SKU or free text notes) or by watch image... or a combination of each, and the AI response will return what it believes the watch is.
+This release includes two real headline features, although one will be disabled until I've had time to test it _in the wild_ (it's a biggie, and it'll warrant it's own post...), so let me start by writing about the _other_ main feature - **Tagging**.
 
-Now, I've seen other apps integrating image based watch search, usually confidently declaring that you can add a watch with just an image... and honestly, I've often been disappointed with the results. AI is good at identifying common, big brand watches, but isn't always great at identifying different variants of the same model (e.g. watches that have minor changes year on year, or that are available in different sizes - how do you know if a watch is 38mm or 40mm from an image if everyone has differently sized wrists?)
-I'm not going to claim my system is any better, however by allowing you to add _both_ an image, and additional context (e.g. snap a pic and add a quick description, e.g. "39mm Highlander") can _massively_ improve the accuracy of the results - always check the details returned though!
+This has been floating around my backlog and notebooks for _years_ at this point - it's a feature I first thought about adding way back in year one I'm sure, but I've gone back and forth on the details of the implementation. The concept is simple, you can now add tags to your watches - there are a selection of 18 pre-defined ones _(from memory, it might be 19...)_ or you can add your own. You can then use these tags to filter your collection - the watchbox, gallery and charts are all filterable using them (either via an AND filter, OR filter or a NOT filter if you want to exclude watches from the view!)
+For example, if you have some watches you've decided to sell you can tag the 'For Sale' - you could then use this filter to filter the gallery and share images of all of your for sale watches, or filter the watchbox on 'NOT For Sale' and then not see them when picking your watch for the day.
+It's a super simple little change, but an incredibly useful one - I'm really looking forward to hearing how people make use of it! (**Note:** Tags is a Pro only feature - it felt like it lands in the 'power user' camp to me, but let me know if you disagree!)
 
-The second set of AI tools... _is a secret_, but I'll update this note when I turn it on in in the new year!
+Speaking of sharing your filtered gallery... I had a lot of fun putting together the Wrist Recap share cards in the last release, so I've extended the functionality to two additional places - firstly the gallery, you can now filter the gallery using the tags, and then generate a share card showing off some of your watch images (you can also now switch the gallery between only showing the primary image per watch, or showing all watch images).
+Secondly, I've added share cards to the individual watch view - this one is a share card on steroids! When I was building this out I was thinking of different scenarios where you might want to share a watch (it's birthday, a tracking milestone, because you're selling it, because you just sold it etc), so I didn't want to make a one size fits all solution - instead I've built a little space-based system - you can choose between showing any combination of the watch images and it'll re-format, and then you can add multiple 'sections' with various stats - wear count, time owned, latest accuracy measurement - even custom text. Like the other share cards you can also switch between a light or dark theme, and set a custom background, meaning no two share cards need to be the same! Really looking forward to hearing your feedback on this one!
 
-Whilst talking about AI I feel I should also mention costs, as AI doesn't come for free unfortunately - but I have made sure to make it available to all users in as fair a manner as possible.
-All WristTrack Pro users get access to the AI tools completely free, without being tied into a subscription _(I would really appreciate if you'd consider making a follow up donation every year to keep the app going if you can though!)_, whilst free users will now have a new 'AI Credits Wallet' available to fund the use of AI tools (which syncs to your cloud account and between devices if you use a phone and tablet to access _WristTrack_).
-Free users will be able to earn credits by watching rewarded ads, saving up to 10 credits, and then use them to trigger the AI tools - I honestly wish I didn't have to do this, but it's the only way to make the financials work (and depending on your region and the ads you'll see, in some cases I'm potentially barely breaking even...)
+Finally, I've made some requested improvements to the Time Setting page - for Pro users they now have the choice of seeing the moonphase or GMT tags as the primary view (on phones, on tablet these already show side by side). For everyone else, you can now choose between the original digital time display, or a new analogue display (with some fun little Easter eggs on the dial... I couldn't help myself!)
 
-You know how important fairness and an unobtrusive ad experience is to me though, so if you don't want to use AI credits (or if you're a Pro user and just want to use a more powerful AI model...) then I have also implemented a _BYOK (Bring your own Key)_ system - sign up for your own AI API account with Google, Anthropic or OpenAI and then connect that up to WristTrack to totally bypass _my AI system_ and have the app speak directly to your own choice of model (be aware, you'll then be responsible for your own billing with the AI model providers - see the FAQ section for more info).
+Oh, one last thing - I have _finally_ re-designed the stats landing page. I know not everyone loved the big blue buttons (although to be honest, I was quite attached to them!), so I've replaced them with some more styled buttons, which also show some quick summary data before you click into them - again, would love to hear feedback on this change!
 
-**What if I hate AI?** I can hear some of you say (and I think that's a very valid question!) - if you don't want the AI tools to show _at all_ in the app, then you can check out the new section in _Settings > App Preferences > AI Features_ and just turn it all off.
+As always thanks for supporting WristTrack!
 
-Of course I didn't stop there!
-
-This update also brings a new onboarding experience - brand new users now see a new onboarding flow when they first open the app, starting with a page letting them pick the language they wanting the app to use, giving updates on some of the key features (such as a summary of AI features and details of cloud sync) and ending with the ability to set their preferred currency and some other optional options.
-
-I've also added new **Share Cards** to Wrist Recap - when you check your monthly or annual stats you'll now see a small 'share' button - pressing this opens a new screen letting you generate and customise a share card, eitehr in small portrait size (great of instagram posts) or a larger 'story' size (great for instagram stories).
-
-The card shows your top three watches, some highlights of the period (total wear count, number of watches worn, % of wrist time the top watch got and the longest wear streak in the period) along with a little bar chart with the top 3 or 6 watches (depending on size selected)... you can even add a custom image as a background, and switch between a light and dark theme, so everyones cards can look different!
-It felt like I spent ages getting the layout right, so I'd love to hear your thoughts on this, and can't wait to see the cards popping up on the social networks soon!
-
-Finally, I made some amendments to the calendar screen... I've tried a few different options to make the view work better on various screen sizes in recent releases, but they've led to as many issues as they solved, so I've done a little refactoring:
-* The screen now has three distinct tabs (removing the weird button to switch to the warranty/servicing schedule).
-* The calendars add/remove wear buttons now sit side by side, rather than vertically split.
-* The warranty/servicing list view has been replaced with a timeline view, showing all tracked past and future dates.
-* I added a new 'image scrubber' page, that lets you slide a slider back to show an image of the watch worn on any previous date.
-
-So that's version 2.2.0 _in a fairly big nutshell_ - if you've read this far, thanks for giving up your time! As always I'd love to hear your thoughts on the latest updates!
 
 
 #### What's New
- - Wrist Reason _Search_
- - Wrist Reason _[redacted]_ - Check back in January when other tools come online!
- - New share cards for Wrist Recap - Quickly share your monthly stats to your favourite social platform
- - Added a new scrubbable timeline view to the Calendar section - swipe through your year to see what you wore on any day.
- - New and improved user onboarding journey - get a better intro to the app and pick key settings like language and currency during onboarding.
+ - [Pro] Watch Tagging & Filtering - add tags to any watch, from a selection of pre-defined ones, or create your own, then use these to filter the watchbox, gallery or charts.
+ - New Share Cards for individual watches or the gallery - customise these and then use them to share your collection.
+ - New analogue clock face option in time settings
 
 
 
 #### Improvements
- - Amended the layout of the calendar page, and split out a new timeline view and servicing/warranty timeline page
+ - New UI for the Stats landing tab, with some live summary stats shown before clicking into the details
+ - [Pro] Select whether the Moon phase calculator or tracked GMT timezones are the primary view in time settings
+ - Brands owned chart added to collection charts (where any one brand has more than one watch)
+ - Rose Gold added to case materials
+ - Toggle in gallery view to show only the primary image for each watch, or all saved Images
+ - System added to help users self-diagnose and remediate cloud sync errors
 
 #### Bug fixes
  - Fixed some hidden 'crashes' identified via crash Logs
@@ -67,6 +54,7 @@ So that's version 2.2.0 _in a fairly big nutshell_ - if you've read this far, th
 
 ### `Previous versions`
 
+ - [v2.2.2](#version-222)
  - [v2.1.0](#version-210)
  - [v2.0](#version-200)
  - [v1.20.0](#version-1200)
@@ -95,6 +83,76 @@ So that's version 2.2.0 _in a fairly big nutshell_ - if you've read this far, th
  - [v1.0](#version-10)
 
  <br>
+
+ # **Version 2.2.2**
+ I'm now launching an update that been in the works for quite some time - v2.2.0 sees **WristTrack** jumping onto the _AI Bandwagon_ with the introduction of **Wrist Reason _Intelligence_**, a suite of tools aimed at improving the user experience.
+
+ The first tool is something I've wanted to include for a long time - the ability to search for watch details to have them automatically populate when adding a new watch. You can either search by watch details (Make, model, serial number/SKU or free text notes) or by watch image... or a combination of each, and the AI response will return what it believes the watch is.
+
+ Now, I've seen other apps integrating image based watch search, usually confidently declaring that you can add a watch with just an image... and honestly, I've often been disappointed with the results. AI is good at identifying common, big brand watches, but isn't always great at identifying different variants of the same model (e.g. watches that have minor changes year on year, or that are available in different sizes - how do you know if a watch is 38mm or 40mm from an image if everyone has differently sized wrists?)
+ I'm not going to claim my system is any better, however by allowing you to add _both_ an image, and additional context (e.g. snap a pic and add a quick description, e.g. "39mm Highlander") can _massively_ improve the accuracy of the results - always check the details returned though!
+
+ The second set of AI tools... _is a secret_, but I'll update this note when I turn it on in in the new year!
+
+ ---
+ **Update:** As I draft the v2.3 notes I wanted to quickly update this post, as I'll be turning on **Wrist Reason: _Insights_** in the next couple of days. There are actually two parts to this part of **Wrist Reason** - _Insights_ and _Insults_, and I think they're some of the most fun features I've ever added!
+
+ These form a part of **Wrist Recap** - when you view your monthly or annual dashboard you now have the option to generate an Insight (or optional Insult...) - the app sends a summary of your monthly data to the AI model, and it generates a quick summary of the month (or year)... or if you're feeling extra fun, toggle it to _'Insults'_ to get a fun roast instead (this should always be fun and never truly insulting - as always, [drop me an email](mailto:feedback@wristtrack.app) if you have any concerns).
+
+ Being Scottish I've also enabled an optional 'swearing' toggle for _Insults_ - off by default, but if you're not averse to strong language you can turn it on the first time you run things (or at anytime in settings) for a roast with stronger language involved...
+
+ If you generate a share card of your Recap you can also choose to share a summary of the insights/roast instead of the summarised charts.
+
+ As with all AI based features, they can be turned off fully in settings, and are not available in all regions due to regional restrictions. As with Search this is free to Pro users, or available via the AI Credit wallet for free users (I've said it before, but I wish I didn't have to gate this behind bigger ads, but the bills to add AI tools into the app are _pretty huge!_)
+
+ I hope you all find this as much fun as I do!
+
+ Now back to the original release notes...
+
+---
+ Whilst talking about AI I feel I should also mention costs, as AI doesn't come for free unfortunately - but I have made sure to make it available to all users in as fair a manner as possible.
+ All WristTrack Pro users get access to the AI tools completely free, without being tied into a subscription _(I would really appreciate if you'd consider making a follow up donation every year to keep the app going if you can though!)_, whilst free users will now have a new 'AI Credits Wallet' available to fund the use of AI tools (which syncs to your cloud account and between devices if you use a phone and tablet to access _WristTrack_).
+ Free users will be able to earn credits by watching rewarded ads, saving up to 10 credits, and then use them to trigger the AI tools - I honestly wish I didn't have to do this, but it's the only way to make the financials work (and depending on your region and the ads you'll see, in some cases I'm potentially barely breaking even...)
+
+ You know how important fairness and an unobtrusive ad experience is to me though, so if you don't want to use AI credits (or if you're a Pro user and just want to use a more powerful AI model...) then I have also implemented a _BYOK (Bring your own Key)_ system - sign up for your own AI API account with Google, Anthropic or OpenAI and then connect that up to WristTrack to totally bypass _my AI system_ and have the app speak directly to your own choice of model (be aware, you'll then be responsible for your own billing with the AI model providers - see the FAQ section for more info).
+
+ **What if I hate AI?** I can hear some of you say (and I think that's a very valid question!) - if you don't want the AI tools to show _at all_ in the app, then you can check out the new section in _Settings > App Preferences > AI Features_ and just turn it all off.
+
+ Of course I didn't stop there!
+
+ This update also brings a new onboarding experience - brand new users now see a new onboarding flow when they first open the app, starting with a page letting them pick the language they wanting the app to use, giving updates on some of the key features (such as a summary of AI features and details of cloud sync) and ending with the ability to set their preferred currency and some other optional options.
+
+ I've also added new **Share Cards** to Wrist Recap - when you check your monthly or annual stats you'll now see a small 'share' button - pressing this opens a new screen letting you generate and customise a share card, eitehr in small portrait size (great of instagram posts) or a larger 'story' size (great for instagram stories).
+
+ The card shows your top three watches, some highlights of the period (total wear count, number of watches worn, % of wrist time the top watch got and the longest wear streak in the period) along with a little bar chart with the top 3 or 6 watches (depending on size selected)... you can even add a custom image as a background, and switch between a light and dark theme, so everyones cards can look different!
+ It felt like I spent ages getting the layout right, so I'd love to hear your thoughts on this, and can't wait to see the cards popping up on the social networks soon!
+
+ Finally, I made some amendments to the calendar screen... I've tried a few different options to make the view work better on various screen sizes in recent releases, but they've led to as many issues as they solved, so I've done a little refactoring:
+ * The screen now has three distinct tabs (removing the weird button to switch to the warranty/servicing schedule).
+ * The calendars add/remove wear buttons now sit side by side, rather than vertically split.
+ * The warranty/servicing list view has been replaced with a timeline view, showing all tracked past and future dates.
+ * I added a new 'image scrubber' page, that lets you slide a slider back to show an image of the watch worn on any previous date.
+
+ So that's version 2.2.0 _in a fairly big nutshell_ - if you've read this far, thanks for giving up your time! As always I'd love to hear your thoughts on the latest updates!
+
+
+ #### What's New
+  - Wrist Reason _Search_
+  - Wrist Reason _[redacted]_ - Check back in January when other tools come online!
+  - New share cards for Wrist Recap - Quickly share your monthly stats to your favourite social platform
+  - Added a new scrubbable timeline view to the Calendar section - swipe through your year to see what you wore on any day.
+  - New and improved user onboarding journey - get a better intro to the app and pick key settings like language and currency during onboarding.
+
+
+
+ #### Improvements
+  - Amended the layout of the calendar page, and split out a new timeline view and servicing/warranty timeline page
+
+ #### Bug fixes
+  - Fixed some hidden 'crashes' identified via crash Logs
+  - Fixed an issue where when adding an avatar it didn't show immediately
+
+  <br>
 
  # **Version 2.1.0**
  Hot on the heels of the v2.0 update comes v2.1, which this time _is more evolution than revolution!_
@@ -139,7 +197,7 @@ So that's version 2.2.0 _in a fairly big nutshell_ - if you've read this far, th
   - Back gesture navigation works again on the Watch page when on iOS
   - Fixed an issue that prevented dates and watches being selected on the Calendar view
 
-
+<br>
 
  # **Version 2.0.0**
  Over four years on from WristTrack v1.0 I'm releasing an update so big that it feels like it justifies a _major_ version bump, taking us up to **WristTrack 2.0**
