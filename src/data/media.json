@@ -48,6 +48,18 @@
   },
   {
     "id": "media-5",
+    "type": "podcast",
+    "outlet": "Dial and Aperture",
+    "title": "Episode 48 - Catching up before the holidays ",
+    "date": "December 2026",
+    "links": [
+      { "label": "Apple Podcasts", "url": "https://podcasts.apple.com/gb/podcast/dial-and-aperture-ep-48-catching-up-before-the-holidays/id1862612981?i=1000809471335" },
+      { "label": "Spotify", "url": "https://open.spotify.com/episode/3hPpslrBhyc9y75JaisvmG?si=magOMdMAT4-xqzIa26cSvg" }
+    ],
+    "description": "Nacho and Morgan catch up at the end of their first full year running the podcast and discuss their most worn watches of 2026, and how eye opening tracking what they've worn has been."
+  },
+  {
+    "id": "media-6",
     "type": "video",
     "outlet": "RELOGIAR (YouTube)",
     "title": "Leve a Sua Coleção de Relógios para Todos os Lugares | Conheça o App Wrist Track",
