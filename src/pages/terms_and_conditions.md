@@ -6,9 +6,9 @@ title: Terms and Conditions
 # WristTrack Terms and Conditions
 
 **Last Updated:** December 2026  
-**Effective Version:** 2.2.0
+**Effective Version:** 2.3.0
 
-Please read these Terms and Conditions ("Terms") carefully before using the WristTrack mobile application (the "Service") operated by WristTrack ("we", "us", or "our").
+Please read these Terms and Conditions ("Terms") carefully before using the WristTrack mobile application, public Data API, and external AI connector services (collectively, the "Service") operated by WristTrack ("we", "us", or "our").
 
 By accessing or using the Service, you agree to be bound by these Terms. If you disagree with any part of these Terms, you may not access or use the Service.
 
@@ -16,16 +16,16 @@ By accessing or using the Service, you agree to be bound by these Terms. If you 
 
 ### 1. Accounts and Registration
 
-* **Optional Account Creation:** You may use WristTrack in local-only mode without registering. If you choose to enable cloud sync, you must create an account by providing accurate, complete authentication credentials.
+* **Optional Account Creation:** You may use WristTrack in local-only mode without registering. If you choose to enable cloud sync or use the Public Data API / MCP integration, you must create an account by providing accurate, complete authentication credentials (including a verified email address where required).
 * **Account Security:** You are responsible for safeguarding your login credentials and for any activities or actions under your account. You agree to notify us immediately of any unauthorised access or security breach.
-* **Account Termination:** We reserve the right to suspend or terminate your account (or revoke access to cloud or AI features) at our sole discretion, without notice, for conduct that violates these Terms or is harmful to other users, our infrastructure, or third parties.
+* **Account Termination:** We reserve the right to suspend or terminate your account (or revoke access to cloud, AI, or API features) at our sole discretion, without notice, for conduct that violates these Terms or is harmful to other users, our infrastructure, or third parties.
 
 ---
 
 ### 2. User Content and Storage
 
 * **Ownership:** You retain full ownership of all data, text, specifications, and images that you input or upload to the Service ("User Content").
-* **Licence for Service Operation:** By syncing User Content to our cloud infrastructure, you grant WristTrack a worldwide, non-exclusive, royalty-free licence solely to host, store, back up, and transmit that content to deliver the Service to you, as well as to aggregate anonymised metrics for community insights. When you actively invoke an optional AI feature, you also grant WristTrack a limited licence to transmit your submitted search details, selected watch photo, or aggregated wear statistics to our third-party AI provider solely to fulfil your request.
+* **Licence for Service Operation:** By syncing User Content to our cloud infrastructure, you grant WristTrack a worldwide, non-exclusive, royalty-free licence solely to host, store, back up, and transmit that content to deliver the Service to you (including delivering scoped data to external clients or AI assistants that you explicitly authorise), as well as to aggregate anonymised metrics for community insights. When you actively invoke an optional AI feature, you also grant WristTrack a limited licence to transmit your submitted search details, selected watch photo, or aggregated wear statistics to our third-party AI provider solely to fulfil your request.
 * **Prohibited Content:** You agree not to upload or submit any content that:
   * Infringes any third party's copyright, trademark, or intellectual property rights.
   * Contains malicious code, viruses, or harmful scripts.
@@ -33,9 +33,10 @@ By accessing or using the Service, you agree to be bound by these Terms. If you 
 * **Content Removal:** We reserve the right, but have no obligation, to monitor and remove any User Content that violates these Terms or places an unreasonable burden on our infrastructure.
 
 ---
+
 ### 3. AI-Powered Features ("Wrist Reason") and AI Credits
 
-WristTrack offers optional AI-powered features—including **Wrist Reason Search** (watch identification and specification lookup), **Wrist Reason Insights** (AI wear recap summaries), and **Wrist Reason Insults** (satirical AI wear roasts) - powered by third-party AI models (our managed **Google Gemini API** integration, or a user-configured provider via **Bring Your Own Key (Beta)**). You may disable these features individually at any time in **App Preferences → AI features**.
+WristTrack offers optional AI-powered features—including **Wrist Reason Search** (watch identification and specification lookup), **Wrist Reason Insights** (AI wear recap summaries), and **Wrist Reason Insults** (satirical AI wear roasts)—powered by third-party AI models (our managed **Google Gemini API** integration, or a user-configured provider via **Bring Your Own Key (Beta)**). You may disable these features individually at any time in **App Preferences → AI features**.
 
 * **No Guarantee of AI Accuracy:** AI-generated watch identifications, specifications, wear insights, and roasts are provided strictly for convenience, informational, or entertainment purposes. AI models can produce inaccurate, incomplete, or outdated results (including incorrect references, dimensions, calibres, or release years). **You are solely responsible for reviewing and verifying all AI-prefilled details before saving or relying on them.** WristTrack does not authenticate watches, verify provenance, or provide horological valuations.
 * **Wrist Reason Insults (Satirical & Mature Content):**
@@ -46,7 +47,7 @@ WristTrack offers optional AI-powered features—including **Wrist Reason Search
 * **AI Credits & Rewarded Advertisements:**
   * Free users may earn AI credits by watching optional rewarded advertisements, up to the maximum credit bank limit displayed in the app.
   * AI credits are virtual usage tokens with **no monetary or cash value**. They are non-transferable, non-refundable, and cannot be exchanged for money or real-world goods.
-  * WristTrack Pro donors receive unlimited access to AI features without consuming credits, subject to the fair-use safeguards below.
+  * WristTrack Pro supporters receive unlimited access to built-in AI features without consuming credits, subject to the fair-use safeguards below.
   * We reserve the right to modify credit costs, credit bank limits, reward amounts, or the availability of AI features at any time.
 * **Fair-Use Limits & Cooldowns:** To protect service stability and manage third-party API costs, AI features are subject to daily fair-use caps, per-period refresh limits, and cooldown timers (applicable to both free and Pro users).
 * **Regional Availability:** Due to local regulatory requirements, regional content standards, app store policies, and third-party AI provider restrictions, AI features—or specific content options such as the optional strong-language setting in Wrist Reason Insults—are not available in all countries or territories. You agree not to attempt to bypass or circumvent regional availability restrictions.
@@ -58,23 +59,53 @@ WristTrack offers optional AI-powered features—including **Wrist Reason Search
 
 ---
 
-### 4. Acceptable Use and API Integrity
+### 4. Subscriptions, Passes, WristTrack Pro & Trials
+
+WristTrack offers optional paid upgrades via the **Apple App Store** and **Google Play Store** (managed via RevenueCat):
+
+* **WristTrack Pro (One-Time Purchase):** A non-consumable, one-off lifetime unlock that removes ads and unlocks Pro app features (including unlimited managed Wrist Reason AI access subject to fair-use limits).
+* **API & AI Access Auto-Renewable Subscriptions (Monthly & Annual):**
+  * **Billing & Auto-Renewal:** Payment is charged to your Apple Account or Google Play account at confirmation of purchase. Subscriptions automatically renew at the end of each billing cycle (monthly or annually) unless auto-renew is turned off or cancelled at least **24 hours** before the end of the current period.
+  * **Renewal Charges:** Your account will be charged for renewal within 24 hours prior to the end of the current billing period at the applicable renewal price displayed in the store.
+  * **Managing & Cancelling:** You can manage or cancel your subscription at any time in your **Apple App Store** or **Google Play** account settings. Deleting the app or deleting your WristTrack account does not automatically cancel an active store subscription.
+  * **Refunds:** All billing, renewals, cancellations, and refund requests are processed and governed solely by Apple or Google under their respective store terms and refund policies.
+* **API & AI 1-Year Pass (Non-Renewing):** A fixed 12-month prepaid pass that does **not** automatically renew. Additional passes extend your active expiry date.
+* **Included WristTrack Pro Benefit:** Both the **API & AI Annual** subscription and the **API & AI 1-Year Pass** include lifetime **WristTrack Pro** access (subject to a valid, non-refunded purchase).
+* **Supporter Loyalty Trial:** Eligible existing WristTrack Pro supporters may claim a complimentary, time-limited API & AI trial in the app. This trial requires no payment method, does **not** convert into a paid subscription, and expires automatically at the end of the trial window.
+* **Pricing Changes:** We reserve the right to change subscription or purchase pricing prospectively in accordance with Apple App Store and Google Play rules.
+
+---
+
+### 5. Public Data API, OAuth 2.1 & External AI Integrations (MCP)
+
+Where available, WristTrack provides an optional **Public Data API** (`api.wristtrack.app`) and **Model Context Protocol (MCP) AI Connector** (`mcp.wristtrack.app`) so you can connect your synced collection to external tools (such as spreadsheets, dashboards, personal scripts, or external AI assistants including Anthropic Claude, OpenAI ChatGPT, and Google Gemini).
+
+* **Eligibility & Read-Only Scope:** Access requires an active Cloud Sync account with a verified email address and an active API & AI entitlement (trial, pass, or subscription). Endpoints provide read-only access strictly to your own synced account data.
+* **Personal API Keys & Security:** You are solely responsible for safeguarding any personal API keys you create, selecting appropriate scopes and expiration windows, and promptly revoking any key you suspect has been exposed or compromised in **Settings → API & AI Access**.
+* **Opt-In Privacy Scopes:** Sensitive data scopes—including financial details (`financials:read`), serial numbers (`serials:read`), personal notes (`notes:read`), and short-lived signed photo URLs (`photos:read`)—are disabled by default and only shared if you explicitly opt in when creating an API key or approving an OAuth 2.1 consent prompt.
+* **External Clients & Third-Party AI Assistants:** Once you authorise an external client or AI assistant via OAuth 2.1 or an API key, any data retrieved by that client leaves WristTrack's infrastructure at your direction and is governed solely by that third party's terms of service and privacy policy. You may revoke any active OAuth session or API key at any time in **Settings → API & AI Access**.
+* **Rate Limits, Fair Use & Availability:** API and MCP endpoints are subject to burst and daily rate limits to protect service stability. We reserve the right to throttle, suspend, or revoke keys or OAuth sessions that generate abusive traffic, exceed fair-use limits, or violate these Terms. API schemas, MCP tools, and endpoints are provided **"as-is"** without a service-level agreement (SLA) and may change or be discontinued with reasonable notice.
+
+---
+
+### 6. Acceptable Use and API Integrity
 
 You agree not to:
 * Attempt to reverse-engineer, decompile, or extract the source code of the app or backend APIs.
-* Abuse, disrupt, overload, or bypass rate limits, fair-use caps, or regional restrictions on our backend servers, Edge Functions, databases, or authentication systems.
-* Manipulate, automate, spoof, or exploit rewarded-advertisement mechanisms or AI credit balances.
+* Abuse, disrupt, overload, or bypass rate limits, fair-use caps, authentication controls, or regional restrictions on our backend servers, API gateway, Edge Functions, databases, or authentication systems.
+* Share, resell, or redistribute your personal API keys or OAuth credentials to third parties, or build a multi-user commercial service on top of a personal API plan without our prior written consent.
+* Manipulate, automate, spoof, or exploit rewarded-advertisement mechanisms, trial grants, or AI credit balances.
 * Use the Service for any unauthorised commercial or automated scraping purposes.
 
 ---
 
-### 5. Intellectual Property
+### 7. Intellectual Property
 
 The Service, including its original design, features, code, logos, and trademarks, remains the exclusive property of WristTrack and its licensors.
 
 ---
 
-### 6. Data Loss and Backups
+### 8. Data Loss and Backups
 
 While we employ industry-standard cloud database and storage solutions (powered by Supabase) to safeguard your synced data, **we cannot guarantee that data loss will never occur**.
 
@@ -84,39 +115,38 @@ You acknowledge that:
 
 ---
 
-### 7. Disclaimer of Warranties ("As-Is")
+### 9. Disclaimer of Warranties ("As-Is")
 
-The Service (including any AI-generated outputs) is provided on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties of any kind, whether express or implied, including but not limited to implied warranties of satisfactory quality, merchantability, fitness for a particular purpose, accuracy, or non-infringement. We do not warrant that the Service will be uninterrupted, error-free, or free of harmful components.
+The Service (including any AI-generated outputs, Public Data API endpoints, and MCP integrations) is provided on an **"AS IS"** and **"AS AVAILABLE"** basis, without warranties of any kind, whether express or implied, including but not limited to implied warranties of satisfactory quality, merchantability, fitness for a particular purpose, accuracy, or non-infringement. We do not warrant that the Service will be uninterrupted, error-free, or free of harmful components.
 
 ---
 
-### 8. Limitation of Liability
+### 10. Limitation of Liability
 
 To the maximum extent permitted by applicable law, in no event shall WristTrack, its creators, or affiliates be liable for any indirect, incidental, special, consequential, or punitive damages—including without limitation, loss of data, loss of profits, loss of goodwill, or other intangible losses—resulting from:
-* Your access to or inability to access or use the Service (including temporary unavailability or regional restriction of AI features or content options);
+* Your access to or inability to access or use the Service (including temporary unavailability, rate limiting, or regional restriction of AI, API, or MCP features);
 * Any inaccuracy, error, omission, or satirical/comedic output in AI-generated watch specifications, identifications, recap insights, or roasts;
 * Any failure, error, or data corruption in local or cloud storage;
-* Any third-party API charges, quota exhaustion, service outages, policy enforcement, or breaking changes arising from your use of **Bring Your Own Key (Beta)** with an external AI provider or custom endpoint;
-* Any unauthorised access to or alteration of your transmissions or data.
-
+* Any third-party API charges, quota exhaustion, service outages, policy enforcement, data handling, or breaking changes arising from your use of **Bring Your Own Key (Beta)** or any external client or AI assistant you authorise via the **Public Data API** or **OAuth 2.1 (MCP)**;
+* Any unauthorised access to or alteration of your transmissions, API keys, or data.
 
 Nothing in these Terms excludes or limits liability that cannot legally be excluded or limited under applicable law, nor affects your statutory rights as a consumer.
 
 ---
 
-### 9. Changes to Terms
+### 11. Changes to Terms
 
 We reserve the right to modify or replace these Terms at any time. If a revision is material, we will provide notice within the app or update the "Last Updated" date at the top of these Terms. Continued use of the Service following any changes constitutes acceptance of the new Terms.
 
 ---
 
-### 10. Governing Law
+### 12. Governing Law
 
 These Terms shall be governed and construed in accordance with the laws of the United Kingdom, without regard to its conflict of law provisions.
 
 ---
 
-### 11. Contact Us
+### 13. Contact Us
 
 If you have any questions regarding these Terms, please contact us:
 
